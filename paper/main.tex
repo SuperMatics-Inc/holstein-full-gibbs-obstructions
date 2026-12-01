@@ -7,7 +7,13 @@
 \usepackage{booktabs}
 \usepackage{graphicx}
 \usepackage{float}
-\usepackage{longtable}
+\newenvironment{resultspanel}[1]{%
+  \par\medskip\noindent\begin{minipage}{\linewidth}
+  \textbf{Table \thetable. Results at a glance: #1.}\par\smallskip
+  \footnotesize\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.08}%
+  \begin{tabular}{@{}R{0.92in}R{3.91in}R{0.62in}R{0.82in}@{}}
+  \toprule Result & Conditions and value & Status & Location\\ \midrule
+}{\bottomrule\end{tabular}\end{minipage}\par\medskip}
 \usepackage[hidelinks,pdfusetitle]{hyperref}
 \pdfstringdefDisableCommands{\def\correspondingemail{}}
 \newcommand{\correspondingemail}{\href{mailto:davisrens@gmail.com}{davisrens@gmail.com}\\}
@@ -87,13 +93,17 @@ separates these findings from the two open ordering questions.
 Table~\ref{tab:overview} gives the conditions for each result. Here $t$ is the
 hopping, $U>0$ the on-site polaronic attraction, $\Omega>0$ the phonon frequency,
 $X=U/\Omega$, $x=t/U$, $\mu$ the chemical potential, and $\beta=1/\tau$ with
-$\tau=k_{\mathrm B}T$. The phonon cutoff is $M=\lfloor X/64\rfloor$ and $N_z$
-is the local phonon number at site $z$ in the Lang-Firsov frame, where the
-oscillators are shifted according to the site occupations. The hot-sector weight
-is the full-Gibbs probability of $N_z>M$ in that frame. On the dimer, $H_r$ is
-the relative-coordinate Hamiltonian, $E_j$ its ordered singlet eigenvalues,
-$V_{\min}$ the minimum of the lower potential surface, $B_{\mathrm{dimer}}=(U-t)^2/U$
-its barrier, and $S=1$ denotes the triplet sector.
+$\tau=k_{\mathrm B}T$. The side length of a square torus is $L$, and $\ell$
+is the separation in a pair correlation. The cutoff is $M=\lfloor X/64\rfloor$.
+The hot-sector weight is the full-Gibbs probability of $N_z>M$, where $N_z$
+counts phonons at site $z$ in the occupation-shifted Lang-Firsov frame.
+
+\paragraph{Organisation.} Sections~\ref{sec:model} and~\ref{sec:routes} define
+the proposed lift and compare the five routes in Table~\ref{tab:routes}.
+The next sections treat distortion coordinates, the free transfer bound in
+Figure~\ref{fig:directed-kernel}, and the hot sector. The main text ends with
+the open charge-order and charged-skeleton statements. The appendices give
+the operators, detailed witnesses and proofs.
 
 \begin{figure}[H]
 \centering
@@ -102,46 +112,72 @@ its barrier, and $S=1$ denotes the triplet sector.
 \label{fig:argument-map}
 \end{figure}
 
-\begingroup
-\footnotesize
-\setlength{\tabcolsep}{2pt}
-\renewcommand{\arraystretch}{1.08}
-\begin{longtable}{R{0.9in}R{3.92in}R{0.58in}R{0.83in}}
-\caption{Results at a glance. Conditions are part of each statement; a failure of a listed estimate is not a no-go result for the underlying physical question.}\label{tab:overview}\\
-\toprule
-\textbf{Result} & \textbf{Conditions and value} & \textbf{Status} & \textbf{Location}\\
-\midrule
-\endfirsthead
-\multicolumn{4}{l}{\textit{Results at a glance, continued}}\\
-\toprule
-\textbf{Result} & \textbf{Conditions and value} & \textbf{Status} & \textbf{Location}\\
-\midrule
-\endhead
-\midrule
-\multicolumn{4}{r}{\textit{Continued on the next page}}\\
-\endfoot
-\bottomrule
-\endlastfoot
-Cold-projected ceiling & Square torus $L\ge4$, any real $\mu$, $t\ge0$, $x\le2^{-14}$, $X\ge1$; even occupations and $N_z\le M$ after the first rotation. At distance $\ell\ge1$ the pair magnitude is bounded by $(\ell+1)^{-\xi_{\cold}}$ with $A(\beta)=8\beta U K_4(x)e^{-7X/8}$ and $K_4,\xi_{\cold}$ from \cite{largeu}. For $\tau>2^{26}(t^2/U)e^{-7X/8}$, $\xi_{\cold}>2$ and row sums are uniform in $L,\mu$. & proved elsewhere & Thm.~\ref{thm:cold}\\
-Five route estimates & The specified estimates, parameters and witness types in Table~\ref{tab:routes}; the hot-bond norm comparison alone is heuristic. & proved for stated witnesses & Sec.~\ref{sec:routes}\\
-Ground doublet & Full three-channel singlet dimer, $0<x\le1/4$, $X\ge X_0(x)$ with threshold \eqref{eq:X0} at most $31$. Gap at most $Ue^{-c_0(x)X}$, $c_0(x)\ge0.655326$; at fixed $x$ the sharp exponent is attained up to $O(X^{-1/4})$. & proved & Thm.~\ref{thm:valleyground}\\
-Sub-barrier doublets & Same operator and $x$ range, $0\le\kappa<1$, index $k\ge0$, $E_{2k}\le V_{\min}+\kappa B_{\mathrm{dimer}}$, $k+1\le11X$, $X\ge X_0(x,\kappa)$ from \eqref{eq:general-threshold}. Exponential bound and prefactor in \eqref{eq:valleydoublets} and \eqref{eq:valleyC}. & proved & Thm.~\ref{thm:valleydoublets}\\
-Dimer excursions & Same dimer, $0<x\le1/4$, $\beta>0$, $0<\kappa<1$; probability of $H_r>V_{\min}+\kappa B_{\mathrm{dimer}}$ or $S=1$ bounded by \eqref{eq:valleyexcursion}, optimized over $0<\gamma<1$. For sub-barrier states, the overlap and the commutator with the fixed $C^2$ wall profile (transition on $|r|\le\sqrt{U\Omega}/2$ in relative distortion $r$) decay exponentially without non-degeneracy. & proved & Thm.~\ref{thm:valleyexcursion}\\
-Barrier tensorization & Graph of maximum degree $\le2d$, distortion field $v$, real $\mu$. Change $v$ to $v'$ of magnitude $U$ with $\mu v'_j\le0$ on a site subset $B$, leaving it unchanged outside. The Born-Oppenheimer potential drops by at least $\sum_{j\in B}[(U-|v_j|)^2/(2U)-4dt]$. & proved & Thm.~\ref{thm:valleytensor}\\
+The first panel compares pairing under the projection with tunnelling on
+an isolated bond. On the dimer, $r$ is half the site-distortion difference,
+$H_r$ the relative-coordinate operator and $E_j$ its ordered singlet levels.
+$V_{\min}$ is the lower potential minimum, $B_{\mathrm{dimer}}=(U-t)^2/U$ the
+barrier height and $S=1$ the triplet sector. $c_{\mathrm{WKB}}(x,\lambda)$ is
+the action at energy fraction $\lambda$; $c_0(x)$ is the ground-gap exponent,
+not a hot-sector constant. $V_{\mathrm{BO}}(v)$ is the lattice potential
+with the electrons minimized at fixed distortion $v$.
+
+\refstepcounter{table}\label{tab:overview}
+\begin{resultspanel}{pairing and distortion}
+Cold-projected ceiling & Square torus $L\ge4$, real $\mu$, $t\ge0$, $x\le2^{-14}$, $X\ge1$. On the manifold after the first Schrieffer-Wolff rotation (even occupations, $N_z\le M$), polaronic pair magnitude at $\ell\ge1$ is at most $(\ell+1)^{-\xi_{\cold}}$, with $A(\beta)=8\beta U K_4(x)e^{-7X/8}$ and $K_4,\xi_{\cold}$ from \cite{largeu}. For $\tau>2^{26}(t^2/U)e^{-7X/8}$, $\xi_{\cold}>2$ and row sums are uniform in $L,\mu$. Thus $k_{\mathrm B}\Tcold\le2^{26}(t^2/U)e^{-7X/8}$. & input & Thm.~\ref{thm:cold}\\
+Five route estimates & Exact identities, analytic scaling, finite matrices and a separate hot-bond heuristic. See Table~\ref{tab:routes}. & mixed & Sec.~\ref{sec:routes}\\
+Ground doublet & Full singlet dimer, $0<x\le1/4$, $X\ge X_0(x)$ from \eqref{eq:X0}, at most $31$. Gap at most $Ue^{-c_0(x)X}$, $c_0(x)\ge0.655326$. At fixed $x$ as $X\to\infty$, $c_{\mathrm{WKB}}(x,0)-O(X^{-1/4})$ is an upper-bound exponent, with no matching lower bound established here. & proved bound & Thm.~\ref{thm:valleyground}\\
+Sub-barrier doublets & Same operator and $x$ range, $0\le\kappa<1$, integer $k\ge0$, $E_{2k}\le V_{\min}+\kappa B_{\mathrm{dimer}}$, $k+1\le11X$, $X\ge X_0(x,\kappa)$ from \eqref{eq:general-threshold}. Gap and prefactor in \eqref{eq:valleydoublets}, \eqref{eq:valleyC}. & proved & Thm.~\ref{thm:valleydoublets}\\
+Dimer excursions & Canonical dimer, same $x$ range, $\beta>0$, $0<\kappa<1$: probability of $H_r>V_{\min}+\kappa B_{\mathrm{dimer}}$ or $S=1$ bounded by \eqref{eq:valleyexcursion}, optimized over $0<\gamma<1$. Cost $\beta(1-\gamma)\kappa B_{\mathrm{dimer}}=\Theta(\beta U)$ at fixed $x,\kappa,\gamma$. Separately, at fixed $x,\kappa$ as $X\to\infty$, normalized sub-barrier singlet overlaps are $O(e^{-c(x,\kappa)X})$ and wall commutators at most $C'_{\mathrm{com}}(x,\kappa,f)Ue^{-c(x,\kappa)X/2}$ without non-degeneracy. The fixed $C^2$ wall $f(r/\sqrt{U\Omega})$ takes values in $[0,1]$, equals $0$ up to $-1/2$ and $1$ from $1/2$ in its argument. & proved & Thm.~\ref{thm:valleyexcursion}\\
+Barrier tensorization & Graph of maximum degree $\le2d$, real $\mu$. For $v'=v$ off $B$, with $|v'_j|=U$ and $\mu v'_j\le0$ on $B$, $V_{\mathrm{BO}}(v)-V_{\mathrm{BO}}(v')\ge\sum_{j\in B}[(U-|v_j|)^2/(2U)-4dt]$. The right side can be negative. & proved & Thm.~\ref{thm:valleytensor}\\
+\end{resultspanel}
+
+The history panel compares the free directed phonon factor $F_+(u)$ with
+the full four-hop weight $W_4$ conditioned on its neutral subblock of weight
+$W_N$. $F_-(u)$ is the free factor for opposite hops at separation $u$.
+Both enhancement margins are $\log(W_4/W_N)-\log(\max_u F_+(u))$.
+A site with occupation $n$ carries charge $q=n-1$. $T_{\mathrm{odd}}$ is
+time in odd occupations, summed over sites. $\Phi[q]$ is the single-site
+phonon action and $\Phi_\beta[q]$ the action summed over sites.
+
+\begin{resultspanel}{free transfer and interacting histories}
 Directed kernel & $t,U,\Omega>0$, $\beta>0$; integrated free trace for two hops in the same direction, not an interacting activity. Upper bound $(2t^2/U)(1-e^{-\beta U})e^{-X\coth(\beta\Omega/4)}$. & proved & Thm.~\ref{thm:dir}\\
-Finite enhancement & $U=40$, $\Omega=1$, $\beta=1$, $\epsilon=1/160$; charges $(+1,+1,-1,+1)$ at $(\epsilon,2\epsilon,3\epsilon,1/2)$, with legal occupations and a completed neutral excursion after transfer. Conditional log-weight margin lies in $[9.295999605219290,9.295999605219293]$. & computed & Prop.~\ref{prop:witness}\\
-Persistent enhancement & $\beta\Omega=1$, $X\ge20$, $h=1/(4X)$, the same charges at dimensionless times $(h,2h,3h,1/2)$, and $D(v)=\cosh(1/2-v)/\sinh(1/2)$. Margin $\ge X/5-13/4\ge3/4$. & proved & Thm.~\ref{thm:family}\\
-Short return loop & Four hops on one bond, charges $(+1,+1,-1,-1)$ at $(0,\epsilon,3\epsilon,4\epsilon)$, $\epsilon=1/(4U)$, $\beta>4\epsilon$; occupations $(0,2),(1,1),(2,0),(1,1),(0,2)$. Total action $\le3$, also as $\Omega/U\to0$ at $\beta\Omega=1$. & proved & Prop.~\ref{prop:loop}\\
-Facing plateaus & Two intervals of length at least $L_0$ with charges in $\{-1,0\}$ and $\{0,1\}$, respectively, and an odd-only gap of length $\delta$ with charge zero. All fit without overlap on the imaginary-time circle. Total local cost $\ge3U\min(L_0,1/\Omega)/22$. & proved & Thm.~\ref{thm:plateau}\\
-Hot-sector lower bound & Particle-hole-symmetric model in the bare Lang-Firsov frame. Dimer; nearest-neighbour torus ($d\ge1$, $L\ge3$, degree $q=2d$, count each undirected edge once); or finite vertex-transitive simple graph of degree $q\ge1$. For $0<a<b<\infty$, $a\le\beta\Omega\le b$, $0<\Omega<c_0U$, $0<t<c_1\Omega^3/U^2$ with separate constants in the theorems, the weight at each site is at least $(t/U)^2/4096$. & proved & Thms.~\ref{thm:vtailD}, \ref{thm:vtailT}\\
-Dimer expansion & The dimer temperature window above, with the separate $c_0^{\mathrm{Du}},c_1^{\mathrm{Du}}$ in \eqref{eq:duconstants}: the Duhamel remainder is at most $\frac43 Z_0(\beta t)^3e^{2\beta t}$ and the hot weight is at least $c_2^{\mathrm{Du}}(t/U)^2$. The normalized first-order virtual channel tends to $1/4$ as $X\to\infty$ in both frames; a rotated Gibbs lower bound is open. & proved & App.~\ref{app:hot}\\
-Single-site upper bound & Bare Lang-Firsov frame on any finite graph; site of degree $d$, $\beta>0$, $t\ge0$, nonnegative integer $M$, any real $\mu$. Hot weight $\le\min\{1,(4dt+\tau\log2)/(\Omega(M+1))\}$. & proved & Lem.~\ref{lem:relent}\\
-Full-Gibbs ceiling & At fixed $t,U$ on square tori, the proposed ceiling is proportional to $(t^2/U)e^{-7X/8}$ with a numerical constant and uniformity in $\Omega,\mu$. & open & Sec.~\ref{sec:model}\\
-Local charge-order inputs & Half-filled model on periodic hypercubic tori, $d\ge2$, with phonon energy $U/8\le\omega\le U/4$, $0<t/U\le1/(65536d^2)$; coupling ratio below $1/16$, with the cold remainder on bipartite lattices. The fixed-history trace estimate uses bounded insertions, positive intervals summing to $\beta$, and $\beta D\ge4$, $D=\min(U/2,\omega)$. & proved & App.~\ref{app:cdw-details}\\
-Charge order & Canonically half-filled pure spinful dispersionless model, even tori, $d\ge2$, over a positive-temperature window. The local window \eqref{eq:window} does not prove order. & open & Sec.~\ref{sec:cdw}\\
-Charged-skeleton bound & Distinct oriented bonds in a fixed space-time cylinder; $N$ transfers with minimum dwell $L_0>0$, spatial separation monotone in $N$, and persistent charge throughout each dwell. Bound the signed neutral sum with true partition-function normalization and cost $\eta\ge c(3/22)U\min(L_0,1/\Omega)$, uniformly in volume and $0<\beta\Omega\le b$, plus a uniform Duhamel remainder for short nonpersistent histories. Neither implication to or from the ceiling is proved. & open & Sec.~\ref{sec:openproblem}\\
-\end{longtable}
-\endgroup
+Finite enhancement & $U=40$, $\Omega=1$, $\beta=1$, $\epsilon=1/160$; charges $(+1,+1,-1,+1)$ at $(\epsilon,2\epsilon,3\epsilon,\beta/2)$ in physical time. $W_N=F_-(\beta/2-3\epsilon)$. Occupations $(0,2),(1,1),(2,0),(1,1),(2,0)$ end with a transferred pair. Margin in $[9.295999605219290,9.295999605219293]$. & enclosed & Prop.~\ref{prop:witness}\\
+Persistent enhancement & $\beta\Omega=1$, $X\ge20$, $h=1/(4X)$; same charges and occupations at dimensionless times $(h,2h,3h,1/2)$, with $D(v)=\cosh(1/2-v)/\sinh(1/2)$ and $W_N=F_-((1/2-3h)/\Omega)$. Margin $\ge X/5-13/4\ge3/4$. & proved & Thm.~\ref{thm:family}\\
+Short return loop & Charges $(+1,+1,-1,-1)$ on one bond at $(0,\epsilon,3\epsilon,4\epsilon)$, $\epsilon=1/(4U)$, $\beta>4\epsilon$. Occupations $(0,2),(1,1),(2,0),(1,1),(0,2)$. $\Phi_\beta\le5/2$, $UT_{\mathrm{odd}}/2=1/2$; total at most $3$, also as $\Omega/U\to0$ at $\beta\Omega=1$. & proved & Prop.~\ref{prop:loop}\\
+Facing plateaus & Two intervals of length at least $L_0$, charges in $\{-1,0\}$ and $\{0,1\}$ respectively, and odd-only gap of length $\delta$ with $q=0$. All fit without overlap on the time circle. Local cost $UT_{\mathrm{odd}}/2+\Phi[q]\ge3U\min(L_0,1/\Omega)/22$. Additivity along a skeleton is unproved. & proved locally & Thm.~\ref{thm:plateau}\\
+\end{resultspanel}
+
+The hot-sector bounds concern the Gibbs probability at one site, not its
+effect on long-range correlations. Here $q$ is graph degree, $a,b$ bound
+$\beta\Omega$, and $c_0,c_1$ set windows in frequency and hopping. $H_0$ is
+the atomic Hamiltonian at zero hopping, $Z_0=\Tr e^{-\beta H_0}$, and $V_z$
+is the hopping on bonds incident to site $z$.
+
+\begin{resultspanel}{hot-sector probability}
+Hot-sector lower bound & Particle-hole symmetry, bare Lang-Firsov frame, $0<a<b<\infty$, $a\le\beta\Omega\le b$, $0<\Omega<c_0U$, $0<t<c_1\Omega^3/U^2$. Dimer: $c_0=\min\{1/64,a/(64+16\ln2)\}$, $c_1=\min\{1,1/b\}$. Torus ($d\ge1$, $L\ge3$, $q=2d$, each edge counted once) or vertex-transitive finite simple graph of degree $q\ge1$: $c_0=\min\{1/64,a/(64+16\ln(q+1))\}$, $c_1=\min\{1/(2^{20}q^3),1/(bq)\}$, independent of $L$. Weight at each site at least $(t/U)^2/4096$. & proved & Thms.~\ref{thm:vtailD}, \ref{thm:vtailT}\\
+Dimer expansion & Same bare-frame dimer, $0<a<b<\infty$, $a\le\beta\Omega\le b$, $0<\Omega<c_0^{\mathrm{Du}}U$, $0<t<c_1^{\mathrm{Du}}\Omega^3/U^2$. With $h=(1-e^{-a})^2$, $c_0^{\mathrm{Du}}=\min\{1/64,a/16\}$, $c_1^{\mathrm{Du}}=\min\{1/b,h/(2^{15}b^3)\}$, $c_2^{\mathrm{Du}}=h/1024$. Remainder at most $\frac43Z_0(\beta t)^3e^{2\beta t}$; hot weight at least $c_2^{\mathrm{Du}}(t/U)^2$. The normalized first-order channel tends to $1/4$ at large $X$ in both frames, not a rotated Gibbs lower bound. & proved & App.~\ref{app:hot}\\
+Single-site upper bound & Bare Lang-Firsov frame, any finite graph, site degree $d$, $\beta>0$, $t\ge0$, integer $M\ge0$, real $\mu$. Hot weight at most $\min\{1,(2\|V_z\|+\tau\log2)/(\Omega(M+1))\}$, hence at most $\min\{1,(4dt+\tau\log2)/(\Omega(M+1))\}$. & proved & Lem.~\ref{lem:relent}\\
+\end{resultspanel}
+
+In the charge-order panel $\omega=\hbar\Omega$ is the phonon energy, $J_z$
+and $J_{xy}$ the longitudinal and transverse pseudospin couplings, and
+$\Delta=J_z-J_{xy}$. $P$ projects onto cold vacua; $E_{\ge3}$ collects terms
+from at least three hops, with $\|\cdot\|_2$ weighting each support $B$ by
+$2^{|B|}$. On interval $\ell_i$, $A_i=E_i e^{-\ell_i H_0}$, where $E_i$ is
+the product of the site projectors with labels $a_{i,z}$: empty or doubly
+occupied vacuum separately, or their complement ($h$). $B_i$ are bounded
+insertions. $M_L$ is staggered density per site; $m_*$ is a proposed positive
+floor. In the skeleton bound, $S$ is the set of marked transfers, $\varrho$
+is the true Gibbs state, $\eta$ the transfer cost, $K$ an offset and $c>0$
+a bounded-overlap constant.
+
+\begin{resultspanel}{local charge-order inputs and open bounds}
+Full-Gibbs ceiling & Proposed $k_{\mathrm B}\Tpair\le C(t^2/U)e^{-7X/8}$ on square tori at fixed $t,U$, $C$ numerical, uniformly in $\Omega,\mu$ with the volume-uniform clustering of Definition~\ref{def:tpair}. & open & Sec.~\ref{sec:model}\\
+Local charge-order inputs & Half filling, hypercubic tori, $d\ge2$, $U/8\le\omega\le U/4$, $0<t/U\le1/(65536d^2)$. $J_{xy}/J_z<6/103<1/16$, $\Delta>(194/103)t^2/U$, and $\|PE_{\ge3}P\|_2<\Delta/2048$ on a bipartite lattice (even torus). & proved & App.~\ref{app:cdw-details}\\
+Fixed-history trace & Resolved labels, $\ell_i>0$, $\sum_i\ell_i=\beta$, bounded $B_i$, $D=\min(U/2,\omega)$, $\beta D\ge4$. $|\Tr(A_1B_1\cdots A_kB_k)|\le(\prod_i\|B_i\|)\exp[-(D/2)\sum_i\ell_i\,\#\{z:a_{i,z}=h\}]$; canonical projection preserves the bound. & proved & App.~\ref{app:cdw-details}\\
+Charge order & Canonical half filling, pure spinful dispersionless model on even tori, $d\ge2$. Proposed $\langle M_L^2\rangle_{\beta,L}\ge m_*^2$ with $m_*>0$ uniformly in even $L$ in a positive-temperature window. & open & Sec.~\ref{sec:cdw}\\
+Charged skeleton & $N$ transfers on distinct oriented bonds in a fixed space-time cylinder, minimum dwell $L_0>0$, spatial separation monotone in $N$, nonzero intermediate charge throughout each dwell. Proposed bound on the absolute signed neutral sum: $e^{-\eta N+K}$ times the $\varrho$-weight of $S$, with true partition-function normalization, $\eta\ge c(3/22)U\min(L_0,1/\Omega)$, uniformly in volume and $0<\beta\Omega\le b$. Separate volume-uniform Duhamel remainder for short nonpersistent histories. Neither implication between this bound and the lifted ceiling is proved. & open & Sec.~\ref{sec:openproblem}\\
+\end{resultspanel}
 
 
 
@@ -263,8 +299,7 @@ decides between them.
 
 \subsection{Three different things that can go wrong}
 
-It is worth separating three mechanisms, because they are commonly conflated and
-because the obstruction appropriate to each is different.
+Three distinct mechanisms obstruct different steps in the lift.
 
 \begin{enumerate}[label=(\roman*),leftmargin=2.2em]
 \item \emph{Thermal.} The cold manifold has exponentially small Gibbs weight at
@@ -298,71 +333,64 @@ cutoff-free kernel route of Section~\ref{sec:kernel}.
 
 \subsection{What is asserted in this section, and what is not}
 
-Each of the five subsections below describes a family of estimates that has been
-proposed, in one form or another, as a way to pass from Theorem~\ref{thm:cold} to
-\eqref{eq:lift}. What is recorded is the specific inequality within that family
-which fails, and the scale at which it fails. Three kinds of statement appear, and
-they are labelled at each use:
+Appendix~\ref{app:routes} details five families proposed as ways to pass from
+Theorem~\ref{thm:cold} to \eqref{eq:lift}. Each witness concerns a specified
+estimate, not the entire family. The evidence includes:
 \begin{itemize}[leftmargin=1.4em]
 \item an \emph{exact identity or inequality}, proved in one line of algebra from
 the definitions of Section~\ref{sec:model};
-\item a \emph{finite witness}, meaning a computation on the specified two-, three-
-or four-site matrix with all electron sectors and a stated phonon cutoff, whose
-parameters are given in the text;
-\item a \emph{scaling statement} about a class of estimates, for instance that a
-bound of a given form can never reach a given size.
+\item a \emph{finite witness}, a numerical result on a small matrix with its
+electronic sector and phonon cutoff specified where applicable;
+\item an \emph{analytic scaling statement} about a specified estimate;
+\item a \emph{heuristic comparison} of hot-bond norms and thermal penalties.
 \end{itemize}
-None of these is a theorem about the Gibbs state of $H_{\Lambda}$ in infinite
-volume, and none excludes the existence of some other estimate of the same name;
-it excludes the specified construction. Table~\ref{tab:routes} collects the
-outcome. A sixth route family, written in the distortion coordinate rather than
-in the phonon-number frame, is treated separately in Section~\ref{sec:valley}; it
-does not fail at an estimate of the kind listed here, and it is not in the table.
+These witnesses test the listed constructions, not every possible estimate of
+the same kind. The heuristic is not a counterexample. Table~\ref{tab:routes}
+collects the evidence. The separate distortion-coordinate route in
+Section~\ref{sec:valley} stops at the lattice locality step.
 
 \begin{table}[t]
 \centering
 \small
-\caption{The five route families, the estimate inside each that fails, and the
-scale of the failure at the stated parameters. Witnesses are finite-matrix
-computations except where marked exact; $X=U/\Omega$ and $x=t/U$.}
+\caption{Five routes, the estimates they would need, and the evidence for where
+they stop. The witnesses include exact identities, analytic scales, finite
+matrix calculations and a separate heuristic comparison.}
 \label{tab:routes}
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}p{5.0cm}>{\raggedright\arraybackslash}p{7.0cm}@{}}
 \toprule
 Route & Estimate that fails & Scale of the failure \\
 \midrule
-(a) operator
-Schrieffer-Wolff, phonon-number Lyapunov & exponential moment
-$\langle e^{sN_{z}}\rangle\le K(s)$ uniformly in $X$ &
-virtual cloud of weight $\Theta(x^{2})$ at $N_{z}\sim X$; exact resonance
-$U+\Omega(m-n)=0$; one-sided rotation gives
-$\langle e^{N/4}\rangle=1.7\times10^{14}$ at $X=128$ \\
-(b) Lang-Firsov path integral, Gaussian domination & $0\le e^{-\Phi_{\beta}}\le1$
-used to discard the influence action &
-the discarded action is the whole $\Omega$ dependence: exact attractive Hubbard
-pair splitting $5.612$ at $U=40$, $t=8$, against a Holstein tunnel gap that is
-already below double-precision resolution \\
-(c) reflection positivity in the
-phonon coordinate & chessboard bound on displaced configurations &
-neither the direct nor the particle-hole reflection kernel is positive on
-$C_{4}$: $\lambda_{\min}=-2.03\times10^{6}$ and $-4.6\times10^{3}$ at $t=1$,
-$\beta=2$ \\
-(d) Brascamp-Lieb, log-concavity of the phonon marginal & convexity
-$V_{\mathrm{eff}}''\ge1/U$ &
-$V_{\mathrm{eff}}''(0)=1/U-1/(2\tau)=-0.475$ at $U=40$, $\tau=1$: exact \\
-(e) cut Schrieffer-Wolff without the global projection & hot bonds carry the
-unrotated hopping $2t$ &
-Dyson gain $e^{2t\beta}$ against penalty $e^{-X/64}$ crosses at
-$x=1/128$: heuristic norm comparison \\
+(a) Operator rotation and phonon moments & Uniform exponential moment
+$\langle e^{sN_z}\rangle\le K(s)$ & Analytic site cloud: weight $\Theta(x^2)$ at
+$N_z\sim X$. Exact resonance: $U+\Omega(m-n)=0$. Truncated dimer, one-sided
+rotation: $\langle e^{n_{\rm rel}/4}\rangle\approx1.69\times10^{14}$ at $X=128$,
+$M=2$, $x=1/128$, $\beta\Omega=1$, with the relative phonon-number peak resolved. \\
+(b) Gaussian domination & Discard influence using $0\le e^{-\Phi_\beta}\le1$ &
+Loses all $\Omega$ dependence. Exact Hubbard dimer gap
+$(\sqrt{U^2+16t^2}-U)/2\approx5.612$ at $U=40$, $t=8$; the Holstein gap at
+$X=40$ is below double precision. \\
+(c) Reflection positivity & Chessboard bound on displaced configurations &
+Numerical kernels on the $2\times2$ square with static field applied directly at
+$g=2$, $t=1$, $\beta=2$: $\lambda_{\min}\approx-2.028\times10^6$ (direct) and
+$\approx-4631.7$ (particle-hole), for edge-bisecting reflection. \\
+(d) Log-concavity & Convexity $V_{\mathrm{eff}}''\ge1/U$ & Exact static one-site
+curvature at particle-hole symmetry: $V_{\mathrm{eff}}''(0)=1/U-1/(2\tau)=-0.475$
+at $U=40$, $\tau=1$. \\
+(e) Cut rotation & Hot bonds keep hopping $2t$; rotation is edge-local &
+Heuristic at $\beta\Omega=1$: leading exponents cross at $x=1/128$, with
+strict Dyson gain only above it, outside $x\le2^{-14}$. Dimer residual
+$\approx0.4637$ at $U=40,t=4,\Omega=2,M=1,N_{\rm ph}=160$.
+Three-site cross-commutator at $U=40,t=4,\Omega=10,M=1,N_{\rm ph}=7$ per mode,
+$N=2$, $S_z=0$: norms $\approx0.984$ into the odd sector and $\approx0.534$
+into $n_2>2M$. \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \subsection{What survives: a volume-uniform single-site bound}
 
-One positive statement of this family survives, and it is worth stating
-carefully, because it is the only mechanism in this section that is uniform in
-the volume without a projection. It is an entropy-energy bound, and it is
-insufficient for a reason of size rather than of principle.
+The entropy-energy estimate is uniform in volume without a projection.
+It is too large to supply the exponential suppression the lift needs.
 
 Lemma~\ref{lem:relent}, stated and proved in Appendix~\ref{app:proofs}, is the volume-uniform entropy-energy control summarized in Table~\ref{tab:overview}. It is uniform in $|\Lambda|$ and $\mu$, but only linear in $1/M$.
 
@@ -456,7 +484,7 @@ Appendix~\ref{app:kernel} gives the histories and their limitations.
 \section{The hot sector in the full Gibbs state}
 \label{sec:vtail}
 
-\subsection{What is measured}
+\subsection{The hot-sector observable}
 
 The results here use the full Gibbs state in the bare Lang-Firsov frame of
 Appendix~\ref{app:model}. The cutoff defines an observable, not a restriction
@@ -635,12 +663,11 @@ what a volume-extensive Duhamel estimate does not.
 No implication is proved here in either direction between the bound just stated
 and the lifted ceiling \eqref{eq:lift}. This note does not show that the bound is
 true, does not show that it is sufficient, and does not show that it is necessary.
-It shows that every route examined either fails on an explicit witness or reduces
-to a statement of this shape. The distortion-valley route of
-Section~\ref{sec:valley} ends at a locality step of the same class, in which
-barrier crossings on adjacent bonds couple through the fermion determinant at
-distance; that step is not shown here to follow from the lemma above. Whether a
-persistent skeleton can be defined so that
+The routes examined here expose specific failed estimates or leave a locality
+or normalization problem. The distortion-valley route of Section~\ref{sec:valley}
+leaves a locality step for crossings coupled by the electronic dynamics. That
+step is not shown to follow from the proposed bound.
+Whether a persistent skeleton can be defined so that
 the allocation of plateau costs is both possible and tight remains the central
 open question, and it is a question about the geometry of long-lived pair
 transport, not about the size of the phonon cloud.
@@ -648,13 +675,11 @@ transport, not about the size of the phonon cloud.
 \section{Scope of verification, data, and disclosures}
 \label{sec:scope}
 
-\paragraph{What is proved and what is computed.} Every theorem in this note is
-accompanied by a proof. Three kinds of auxiliary evidence appear and are labelled
-where they arise: exact algebraic identities, verified symbolically or in exact
-rational arithmetic; interval-enclosed numerical evaluations of finite matrix
-elements and finite sums; and converged finite-Fock exact diagonalization of small
-systems, which is numerical evidence and not a proof of any infinite-dimensional
-statement. No exact diagonalization result is used as a hypothesis of any theorem.
+\paragraph{What is proved and what is computed.} Appendix~\ref{app:valley}
+derives the uniform dimer bounds using the full operator. The replays check
+exact identities, outward interval enclosures, floating-point diagonalizations
+and sampled thresholds. The hot-bond norm comparison is heuristic.
+No finite-dimensional diagonalization is a hypothesis of any theorem.
 
 \paragraph{Replay scripts.} The arithmetic underlying
 Theorem~\ref{thm:dir}, Proposition~\ref{prop:witness},
@@ -838,8 +863,8 @@ four-charge history exceeds the largest value any free directed block can take,
 by an interval-enclosed margin of about $9.3$ at $U=40$, and by at least $3/4$ for
 every $U/\Omega\ge20$ at $\beta\Omega=1$. A closed four-hop pair-return loop
 costs total action at most $3$ regardless of $U/\Omega$. A facing-plateau lemma
-does survive, with constant $3/22$, but its cost is local and does not add along a
-skeleton.
+does survive, with constant $3/22$. Its cost is local; additivity along a
+skeleton is unproved.
 \item \emph{The hot sector has an algebraic floor in the stated window}
 (Section~\ref{sec:vtail}). In the bare Lang-Firsov frame the probability
 $\langle\mathbf{1}_{\{N_{z}>M\}}\rangle$ is at least $c_{2}(t/U)^{2}$ with
@@ -901,39 +926,35 @@ variables \cite{holstein1959,langfirsov} and is used here only as a rewritten
 frame; every statement below is about \eqref{eq:distortion} with the phonons kept
 in the algebra.
 
-On the dimer, with $c=(v_{1}+v_{2})/2$ and $r=(v_{1}-v_{2})/2$, the
-centre-of-mass coordinate decouples as a free oscillator and the relative
-coordinate carries a three-channel electronic matrix. In the spin-triplet sector
-the electronic energy vanishes and the potential is $r^{2}/U$. In the singlet
-sector, in the diabatic basis $\{|2,0\rangle,|1,1\rangle,|0,2\rangle\}$, the
-matrix has eigenvalues $\{-2\sqrt{r^{2}+t^{2}},\,0,\,+2\sqrt{r^{2}+t^{2}}\}$ and
-the lowest sheet is
+On the dimer let $c=(v_1+v_2)/2$ and $r=(v_1-v_2)/2$. The
+centre-of-mass coordinate decouples as a free oscillator in the canonical
+two-electron sector. The triplet has the free relative oscillator with
+multiplicity three. With a choice of electronic phases the relative singlet
+operator in the basis $\{|2,0\rangle,|1,1\rangle,|0,2\rangle\}$ is
+\begin{equation}
+H_r=-\frac{U\Omega^2}{4}\partial_r^2 I+\left(\frac{r^2}{U}-\frac\Omega2\right)I
+ +\begin{pmatrix}2r&-\sqrt2t&0\\-\sqrt2t&0&-\sqrt2t\\0&-\sqrt2t&-2r\end{pmatrix}.
+\label{eq:matrix-dimer}
+\end{equation}
+The electronic eigenvalues are $0$ and $\pm2\sqrt{r^2+t^2}$, so the lowest
+scalar potential sheet before the oscillator constant is
 \begin{equation}
 V_{-}(r)=\frac{r^{2}}{U}-2\sqrt{r^{2}+t^{2}} .
 \label{eq:vminus}
 \end{equation}
-For $U>t$ it has symmetric minima at $r=\pm r_{0}=\pm\sqrt{U^{2}-t^{2}}$ of depth
-$V_{\min}=-U-t^{2}/U$, against a single-polaron minimum of $-U/2-t^{2}/U$ for
-$U>2t$ (and $-U/4-t$ for $t<U\le2t$), so the two-site singlet is the ground
-sector and is separated from the single-polaron sector by $U/2$; the well has
-frequency
-$\Omega_{\mathrm{eff}}=\Omega\sqrt{1-(t/U)^{2}}$, and the barrier between them is
-exactly $B_{\mathrm{dimer}}=(U-t)^{2}/U$. The distortion picture thus converts an
-$X$-dependent phonon-number bookkeeping problem into a double-well splitting
-problem with a barrier linear in $U$ and a frequency $\Omega$: the exponent that
-appears naturally is $U/\Omega$ itself, which is what the cold projection was
-patching.
+For $U>t$ it has minima at $r=\pm\sqrt{U^{2}-t^{2}}$ of value
+$V_{\min}=-U-t^{2}/U$, curvature corresponding to frequency
+$\Omega\sqrt{1-(t/U)^2}$, and barrier height $B_{\mathrm{dimer}}=(U-t)^2/U$.
+These are potential data, not identifications of spectral gaps.
 
 \subsection{Non-asymptotic splitting and excursion bounds}
 
-The following three statements hold for the full $3\times3$ matrix operator
-\eqref{eq:vminus} on $L^{2}(\mathbb{R})\otimes\mathbb{C}^{3}$, with no adiabatic
-approximation and no truncation of the electronic sector. They are proved with
-matrix Agmon estimates, a constant-spinor trial state, a global quadratic lower
-bound on $V_{-}-V_{\min}$, parity pigeonholing and a Dirichlet-Neumann min-max
-argument. The double-well tunnelling framework is classical
-\cite{simon1984,hs1984,harrell1980,martinez1989,kmsm1992}; what is added here is a
-non-asymptotic form with explicit constants in the Holstein parameters.
+The eigenvalues $E_j$, counted with multiplicity, are those of the full
+operator~\eqref{eq:matrix-dimer}, defined by its closed form on
+$H^1(\mathbb R;\mathbb C^3)\cap L^2(\mathbb R,r^2\,dr;\mathbb C^3)$.
+The confining matrix potential gives compact resolvent. The estimates below
+use the least eigenvalue of the potential as a form bound, without projecting
+the kinetic term onto its eigenvector bundle.
 
 For $x\in(0,1/4]$ and $0\le\lambda<1$, set
 $s_*(\lambda)=\sqrt{[1-\sqrt{\lambda}(1-x)]^2-x^2}$. In the coordinate
@@ -958,12 +979,10 @@ E_{1}-E_{0}\le U\exp\bigl(-c_{0}(x)X\bigr),\qquad
 c_{0}(x)=\tfrac12\,c_{\mathrm{WKB}}\bigl(x,\tfrac18\bigr)\ge0.655326 .
 \label{eq:valleyground}
 \end{equation}
-As $X\to\infty$ at fixed $x$ the sharp exponent
-$c_{\mathrm{WKB}}(x,0)$ is attained up to $O(X^{-1/4})$.
 \end{theorem}
 
 \begin{theorem}[all sub-barrier doublets]\label{thm:valleydoublets}
-Fix $\kappa\in[0,1)$ and $x=t/U\in(0,1/4]$, and let $k\ge0$ obey
+Fix $\kappa\in[0,1)$ and $x=t/U\in(0,1/4]$, and let the integer $k\ge0$ obey
 $E_{2k}\le V_{\min}+\kappa B_{\mathrm{dimer}}$ and $k+1\le11X$. Then for
 $X\ge X_{0}(x,\kappa)$,
 \begin{equation}
@@ -990,31 +1009,10 @@ X_0(x,\kappa)=\max\left\{\frac{2}{(1-\kappa)(1-x)^2},\
 \label{eq:general-threshold}
 \end{equation}
 
-The exponent in \eqref{eq:valleydoublets} is the same matrix Agmon estimate as in
-the ground case; what needs care is the eigenvalue count that fixes the prefactor.
-Half-line Neumann bracketing at the barrier top does not supply it, for two
-reasons: the electronic sector carries multiplicity three, so six states sit at
-each Neumann level, and the half-line Neumann oscillator displaced from the origin
-has low eigenvalues strictly below the full-line levels $1,3,5,\dots$. A
-Golden-Thompson trace bound combined with Markov's inequality does supply it, in
-the form
-\begin{equation}
-2k+1\le\frac{6}{\beta\Omega}\sqrt{\frac{1+x}{1-x}}\,
-e^{\beta(\kappa B_{\mathrm{dimer}}+\Omega/2)},
-\label{eq:count}
-\end{equation}
-and at $\beta=(\kappa B_{\mathrm{dimer}}+\Omega/2)^{-1}$ this gives $k+1\le11X$,
-which is the count entering \eqref{eq:valleydoublets}. The prefactor is larger
-than a counting argument tuned to the lowest pair would suggest, and it is stated
-rather than optimized.
-
-The all-temperature statement is the one that matters for a lift, because the
-target strip is $T\ge A\Omega$ and a bound that degrades at $T\gtrsim\Omega$ would
-be useless there.
 
 \begin{theorem}[excursions at every temperature]\label{thm:valleyexcursion}
-For every $\beta>0$, including $\beta\Omega\lesssim1$, and every
-$\kappa\in(0,1)$,
+For the canonical two-electron dimer with $0<x\le1/4$, for every $\beta>0$
+and $\kappa\in(0,1)$,
 \begin{equation}
 \mathbb{P}_{\beta}\bigl(H_{r}>V_{\min}+\kappa B_{\mathrm{dimer}}\ \text{or}\
 S=1\bigr)
@@ -1023,30 +1021,162 @@ e^{-\beta(1-\gamma)\kappa B_{\mathrm{dimer}}+\frac12\beta\gamma\Omega}
 +3\,e^{-\beta(U+t^{2}/U)} .
 \label{eq:valleyexcursion}
 \end{equation}
-In the same regime the pair-transfer overlap between any two sub-barrier
-eigenstates decays as $O(e^{-c(x,\kappa)X})$ with no non-degeneracy assumption,
-for a fixed smooth wall profile $\chi_R(r)=f(r/\sqrt{U\Omega})$ with
-$f\in C^{2}(\mathbb R;[0,1])$, $f=0$ on $(-\infty,-1/2]$ and $f=1$ on
-$[1/2,\infty)$, the wall commutator obeys
-$\|[H_{r},\chi_{R}]\psi_{k}\|_{L^{2}}\le C'_{\mathrm{com}}(x,\kappa,f)U\,
-e^{-c(x,\kappa)X/2}$, the half exponent being the square root of the Agmon bound
-on each local integral that enters it,
-and crossing a single valley wall costs at least
-$\beta(1-\gamma)\kappa B_{\mathrm{dimer}}$, that is $\Theta(\beta U)$, not
-$\Theta(\beta\Omega)$.
+Fix a wall $\chi_R(r)=f(r/\sqrt{U\Omega})$ with
+$f\in C^2(\mathbb R;[0,1])$, $f=0$ on $(-\infty,-1/2]$ and $f=1$ on $[1/2,\infty)$.
+At fixed $x,\kappa$ as $X\to\infty$, the pair-transfer overlap between any two
+normalized sub-barrier singlet eigenstates is $O(e^{-c(x,\kappa)X})$, and
+$\|[H_r,\chi_R]\psi_k\|_{L^2}\le C'_{\mathrm{com}}(x,\kappa,f)Ue^{-c(x,\kappa)X/2}$,
+with no non-degeneracy assumption. The exponential penalty in the singlet
+excursion estimate is $\beta(1-\gamma)\kappa B_{\mathrm{dimer}}=\Theta(\beta U)$
+at fixed $x,\kappa,\gamma$.
 \end{theorem}
 
-The mechanism behind \eqref{eq:valleyexcursion} is an exact cancellation. The
-Golden-Thompson upper bound on the relative partition function and the
-constant-spinor lower bound both carry a factor $1/(\beta\Omega)$ from the
-transverse oscillator, and the two cancel identically rather than being
-controlled. This is precisely the $\beta\Omega$ bookkeeping that fails in the
-phonon-number frame.
+\paragraph{Form bounds and heat trace.} In $s=r/U$ set $h=1/(2X)$,
+$b=(1-x)^2$ and $s_0=\sqrt{1-x^2}$. After subtracting $V_{\min}$ and dividing
+by $U$, write the singlet operator as $-h^2\partial_s^2+V(s)$, where the
+smallest eigenvalue of $V(s)$ is $W(s)-h$ with
+$W(s)=(1-\sqrt{s^2+x^2})^2$. Restricting the form to the constant electronic
+unit vector that minimizes $V(s_0)$ gives exactly the scalar form with
+potential $(s-s_0)^2-h$: its quadratic coefficient is one, its value at
+$s_0$ is $-h$ and its linear derivative there vanishes by the eigenvalue
+derivative formula. Min-max gives $E_j\le V_{\min}+j\Omega$, in particular
+$E_0\le V_{\min}$, and $Z_{\rm sing}(v)\ge e^{-vV_{\min}}/(1-e^{-v\Omega})$
+for inverse temperature $v>0$.
 
-For the wall commutator, $\chi_R'$ and $\chi_R''$ are supported in the wall
-strip and have sup norms bounded by $\|f'\|_{\infty}/\sqrt{U\Omega}$ and
-$\|f''\|_{\infty}/(U\Omega)$, respectively. These are the derivative scales
-used with the local Agmon estimates as $X\to\infty$ at fixed $x,\kappa$.
+Factoring the difference of squares gives
+$W(s)\ge \frac{1-x}{1+x}(|s|-s_0)^2$: the ratio before squaring is
+$(|s|+s_0)/(1+\sqrt{s^2+x^2})\ge s_0/(1+x)$, using
+$\sqrt{s^2+x^2}\le |s|+x$. Put $a_*=(1-x)/(1+x)$. Golden-Thompson, the
+free heat-kernel diagonal $(4\pi vUh^2)^{-1/2}$ and the spinor dimension
+three give
+\begin{equation}
+e^{vV_{\min}}Z_{\rm sing}(v)
+\le\frac{3e^{v\Omega/2}}{\sqrt{4\pi vUh^2}}
+ 2\int_0^\infty e^{-vUa_*(s-s_0)^2}\,ds
+\le\frac{6e^{v\Omega/2}}{v\Omega\sqrt{a_*}}.
+\label{eq:heat-upper}
+\end{equation}
+The trace inequality can first be used on finite intervals with Dirichlet
+boundary, whose kinetic heat diagonal is bounded by the free diagonal, then
+passed to the whole line by form exhaustion and min-max. Hence
+\begin{equation}
+2k+1\le\frac{6}{\beta\Omega}\sqrt{\frac{1+x}{1-x}}\,
+e^{\beta(\kappa B_{\mathrm{dimer}}+\Omega/2)},
+\label{eq:count}
+\end{equation}
+because the first $2k+1$ Boltzmann weights are each at least
+$e^{-\beta(V_{\min}+\kappa B_{\mathrm{dimer}})}$. Taking
+$\beta=(\kappa B_{\mathrm{dimer}}+\Omega/2)^{-1}$ yields
+$k+1\le 3e\,\kappa b X/\sqrt{a_*}+3e/(2\sqrt{a_*})+1/2\le11X$ for $X\ge4$,
+using $b/\sqrt{a_*}\le1$ and $1/\sqrt{a_*}\le\sqrt{5/3}$.
+For the Gibbs probability, cancel the centre-of-mass trace. Bound the
+singlet numerator by $e^{-\beta(1-\gamma)(V_{\min}+\kappa B_{\mathrm{dimer}})}
+Z_{\rm sing}(\gamma\beta)$ and the denominator below by $Z_{\rm sing}(\beta)$.
+The factor $1-e^{-\beta\Omega}\le\beta\Omega$ cancels the inverse-temperature
+denominator from \eqref{eq:heat-upper}, leaving $1/\gamma$. The triplet trace
+is $3/(1-e^{-\beta\Omega})$, giving the other term of \eqref{eq:valleyexcursion}.
+
+\paragraph{Weighted estimates at the wall.} For a normalized eigenstate
+of energy at most $V_{\min}+\kappa Ub$, take $\lambda=(1+\kappa)/2$,
+or take $\kappa=0$, $\lambda=1/8$ for the ground state. Write
+$w=c_{\mathrm{WKB}}(x,\lambda)$ and use the bounded Lipschitz weight
+\[F(s)=\frac{3X}{2}\int_{|s|}^{s_*(\lambda)}\sqrt{W(u)-\lambda b}\,du
+\quad (|s|<s_*(\lambda)),\qquad F=0\quad\text{outside}.\]
+Testing the eigenvalue equation against $e^{2F}\psi$ and completing the
+derivative square gives, with $\epsilon_E=(E-V_{\min})/U$,
+\[ h^2\|(e^F\psi)'\|^2+
+ \langle e^F\psi,(V-\epsilon_E-h^2|F'|^2)e^F\psi\rangle=0. \]
+In the forbidden interval the matrix term is bounded below by
+$\lambda b-\kappa b-h+7(W-\lambda b)/16$, hence by
+$d_*=(1-\kappa)b/4$ (ground state: $d_*=b/16$), using the respective first
+threshold terms. Outside it the weight is zero and the negative part is at
+most $K_*:=\kappa b+h\le b$ (ground state: $K_*=h$). Thus the weighted
+derivative squared is at most $K_*$ and the weighted mass on the interval
+at most $K_*/d_*$.
+
+Let $I_X=[-1/(2\sqrt X),1/(2\sqrt X)]$. The second threshold term puts
+$I_X$ inside the forbidden interval. Since the integrand is at most $\sqrt b$,
+on $I_X$ the third term gives
+$2F\ge 3wX/4-(3/2)\sqrt{bX}\ge9wX/16$. Consequently
+\[\|\mathbf1_{I_X}\psi\|^2\le p:=\frac{K_*}{d_*}e^{-9wX/16},\qquad
+\|\mathbf1_{I_X}h\psi'\|\le
+\left(\sqrt{K_*}+\frac34\sqrt{bK_*/d_*}\right)e^{-9wX/32}.\]
+The derivative uses $he^F\psi'=h(e^F\psi)'-hF'e^F\psi$ and
+$|hF'|\le3\sqrt b/4$. Since $X^{-1}\partial_s=2h\partial_s$, this also
+bounds the scaled derivative. Both estimates hold for any unit vector in a
+sub-barrier eigenspace. Define the pair-transfer overlap as the matrix element
+$\langle (1-\chi_R)\psi_m,\,|2,0\rangle\langle0,2|\,\chi_R\psi_k\rangle$
+between the two wall-localized components. Since $(1-\chi_R)\chi_R$ is
+supported on $I_X$, its absolute value is at most $p$ by Cauchy-Schwarz.
+In $s$ the commutator is $-Uh^2(2\chi_R'\partial_s+\chi_R'')$ with
+$\chi_R=f(\sqrt Xs)$, so the first and second derivative norms are
+$\sqrt X\|f'\|_\infty$ and $X\|f''\|_\infty$. Inserting the two strip
+estimates gives an upper bound by a constant times $Ue^{-9wX/32}$ for
+$X\ge1$. This proves both stated exponents, since $c(x,\kappa)=w/2$.
+
+\paragraph{Parity and min-max.} Reflection of $s$ combined with exchange
+of the two pair channels commutes with $H_r$. In the first $2k+1$
+eigenvectors chosen with definite parity there are $m=k+1$ of one parity;
+let $\mathcal S$ be their span and $E=E_{2k}$. Let $g(s)$ be the odd
+function equal to $2\sqrt Xs$ on $I_X$ and to $\operatorname{sgn}(s)$
+outside it. Multiplication by $g$ preserves the form domain and flips parity.
+By Cauchy-Schwarz in the chosen basis,
+$\|\mathbf1_{I_X}\psi\|^2\le mp\|\psi\|^2$ on $\mathcal S$ and
+$\|g\psi\|^2\ge(1-mp)\|\psi\|^2$. For a unit vector in $\mathcal S$,
+\[\langle g\psi,(H_r-E)g\psi\rangle_{\mathrm{form}}=
+\operatorname{Re}\langle g^2\psi,(H_r-E)\psi\rangle+Uh^2\|g'\psi\|^2.\]
+The unweighted term on the right is nonpositive. The error with $g^2-1$
+is at most $Ump$ since $(H_r-E)\psi\in\mathcal S$ and the energy spread
+is at most $U(\kappa b+h)\le U$. The derivative term is at most $Ump/X$.
+When $mp<1$, the two opposite-parity spaces have no cross terms in the
+form and give a $2m$-dimensional trial space. Thus the gap is at most
+$Ump(1+1/X)/(1-mp)$.
+
+For the sub-barrier estimate, $mp\le M_*=AXe^{-9wX/16}$ by $m\le11X$ and
+$A\ge44/(1-\kappa)$. The fourth threshold term and
+$\sup_{z\ge0} ze^{-9wz/32}=32/(9ew)$ give $M_*\le1/4$. The third term
+implies $X\ge4$, because $w\le4\sqrt b$. Consequently
+the gap is at most $2UM_*$. Now $Xe^{-wX/16}\le16/(ew)$ gives an upper
+prefactor $32A/(ew)$, no larger than \eqref{eq:valleyC}.
+For the ground pair take $m=1$, with the energy-spread term zero. Here
+$p\le e^{-9wX/16}$ since $bX\ge8$, and $p\le1/2$ since
+$wX\ge8\sqrt{bX}$. The gap is at most $Up/[X(1-p)]\le Ue^{-wX/2}$.
+
+\paragraph{Uniform scalar constant.} For $\lambda=1/8$ write
+$a=1/\sqrt8$, $u=1-\sqrt{s^2+x^2}$, $v=a(1-x)$. The nonnegative domain
+of $u-v$ with $s\ge0$, $0\le x\le1/4$, is convex. On it
+$\sqrt{(u-v)(u+v)}$ is jointly concave by the increasing concave geometric
+mean of two nonnegative concave functions. The hypograph is convex, and
+its section at $x$ has area $c_0(x)/2$. Brunn-Minkowski in dimension two
+implies concavity of $\sqrt{c_0(x)}$. For the endpoint integrals, a mesh
+of step $2^{-16}$ gives lower trapezoids and upper midpoints on each full
+cell, with zero below and the left height above on the turning cell.
+Use the lower and upper grid bounds for $\sqrt{s^2+x^2}$ to bound $u$,
+subtract the exact $v^2=(1-x)^2/8$ from the endpoints of $u^2$, and enclose
+the remaining roots on the $2^{-48}$ grid by integer square roots with
+outward rounding. This gives
+$c_0(0)\in[0.7229090398455,0.7229091207346]$ and
+$c_0(1/4)\in[0.6553266525869,0.6553267161428]$.
+The chord gives the stated uniform lower bound and, since
+$c_0(1/4)/c_0(0)\ge49/64$, gives
+$c_0(x)\ge c_0(0)(1-x/2)^2\ge c_0(0)(1-x)$.
+Thus the third term in \eqref{eq:X0} is at most $16/c_0(0)^2\le31$.
+The first term is at most $8/(3/4)^2$, and the second is at most $31$
+since $s_*(1/8)^2$ is concave in $x$ and exceeds $4/31$ at both endpoints.
+
+\paragraph{Fixed-$x$ action.} As $X\to\infty$ at fixed $x$, the gap has an
+upper bound with exponent $c_{\mathrm{WKB}}(x,0)-O(X^{-1/4})$.
+Take $\delta=X^{-1/4}$, $\lambda=\delta^2$, and replace $3X/2$ in $F$ by
+$2(1-\delta)X$. The matrix term in the weighted identity is then at least
+$\lambda b-h$ inside the turning points, which exceeds $\lambda b/2$ for large
+$X$. The exterior negative part is still at most $h$. The integrals at
+$0$ and $\lambda$ differ by at most $s_0\sqrt{\lambda b}$, since
+$\sqrt W-\sqrt{(W-\lambda b)_+}\le\sqrt{\lambda b}$ on $[0,s_0]$.
+Restricting to the wall strip loses at most another $2\sqrt{bX}$ in $2F$.
+Thus there $2F\ge X[c_{\mathrm{WKB}}(x,0)-O(\delta)]$, and the weighted
+strip mass has a bounded prefactor $2h/(\lambda b)$. The same ground-state
+parity trial proves the upper bound. A matching lower bound and hence a
+sharp exponential rate for the matrix gap are not established here.
 
 \subsection{The many-body barrier does not soften}
 
@@ -1081,10 +1211,9 @@ counterexample of Section~\ref{sec:kernel}.
 
 \subsection{Lang-Firsov against the Born-Oppenheimer exponent}
 
-The distortion route predicts a splitting exponent set by the vibration barrier,
+The scalar distortion action at the minimum is
 $c_{\mathrm{WKB}}(x,0)=2\sqrt{1-x^{2}}-2x^{2}\ln\frac{1+\sqrt{1-x^{2}}}{x}\in
-[1.67856,\,2)$ for $x\in(0,1/4]$, while second-order Lang-Firsov polaron hopping
-predicts
+[1.67856,\,2)$ for $x\in(0,1/4]$. Second-order Lang-Firsov polaron hopping predicts
 \begin{equation}
 \Delta E_{\mathrm{LF}}^{(2)}\sim4\sqrt{\frac{\pi}{2U\Omega}}\,t^{2}\,
 e^{-2U/\Omega},
@@ -1092,14 +1221,11 @@ e^{-2U/\Omega},
 \end{equation}
 that is $c_{\mathrm{LF}}=2$ with a $\sqrt{U/\Omega}$ prefactor and no barrier
 correction, the standard small-polaron and bipolaron result
-\cite{langfirsov,devreese2009}. The two exponents coincide only as $x\to0$. Exact oscillator-basis
-diagonalization of the dimer agrees with \eqref{eq:lf2} in the antiadiabatic
-regime $t^{2}/(U\Omega)\ll1$, where the ratio runs from $1.0007$ to $1.022$ over
-$t\in[0.02,0.25]$ at $X=10$, and exceeds it once the adiabatic ratio
-$t^{2}/(U\Omega)\gtrsim1$ sets in, reaching $7.658$ at $t/U=1/4$. The
-Born-Oppenheimer exponent is the smaller of the two everywhere on $(0,1/4]$, which
-is the correct qualitative ordering: the tunnelling particle is the distortion,
-and the Lang-Firsov cloud is its large-$X$ limit.
+\cite{langfirsov,devreese2009}. The two actions coincide only as $x\to0$.
+Finite oscillator-basis diagonalization gives ratios to \eqref{eq:lf2}
+from $1.0007$ to $1.022$ over $t\in[0.02,0.25]$ at $X=10$, where
+$t^{2}/(U\Omega)\ll1$, and $7.658$ at $t/U=1/4$ in the adiabatic comparison.
+These examples do not determine the sharp fixed-$x$ exponent.
 
 \subsection{Where the route stops: locality in the distortion coordinate}
 
@@ -1476,8 +1602,8 @@ extension volume-uniform.
 
 \subsection{The channel coefficient, and what the first rotation does not do}
 
-It is worth separating the part of the virtual cloud that comes from the
-Lang-Firsov denominator from the part that is Franck-Condon in origin. Let
+The virtual cloud depends on the Lang-Firsov energy denominator and the
+Franck-Condon amplitudes. Let
 $p_{X}(n)=e^{-X/2}(X/2)^{n}/n!$ and define the dimensionless channel weights
 \begin{align}
 w_{\mathrm{LF}}(X)&=\sum_{n_{z}>M,\,n_{w}\ge0}
@@ -1584,10 +1710,9 @@ projector on one endpoint only is well defined, since $U-\Omega M>0$, and it doe
 reduce the zero-temperature hot weight to $O(x^{4})$. It does not survive
 $\tau\sim\Omega$: at $X=128$, $M=2$, $x=1/128$ and $\beta\Omega=1$, the
 thermally populated states $|2,0;M+1\rangle$ are unrotated and hop to $m\sim X$,
-producing $\langle e^{n_{\mathrm{rel}}/4}\rangle=1.69\times10^{14}$ at a phonon
-cutoff inside which the maximum of the distribution is resolved, that is three
-times the value obtained when the cutoff clips the maximum. Both numbers are far
-outside anything an activity bound could tolerate.
+giving $\langle e^{n_{\mathrm{rel}}/4}\rangle\approx1.69\times10^{14}$ in a
+truncated dimer calculation with the phonon-number peak resolved, about
+three times the value when the cutoff clips the peak.
 
 \subsection{Route (b): Gaussian domination of the Lang-Firsov influence
 functional}\label{sub:routeb}
@@ -1601,10 +1726,9 @@ Two things are lost, and both are fatal.
 \emph{All of $\Omega$.} Setting $e^{-\Phi_{\beta}}\equiv1$ reduces the worldline
 weight to an instantaneous attractive Hubbard model, in which $U$ survives and
 $\Omega$ does not appear. On the dimer with $U=40$, $t=8$, the attractive Hubbard
-pair splitting is the exact $(\sqrt{U^{2}+16t^{2}}-U)/2=5.612$, while the Holstein
-tunnel gap of the same dimer is of order $(t^{2}/U)e^{-cX}$ at $X=40$, below the
-resolution of double precision; the comparison therefore discards exactly the
-factor that produces \eqref{eq:coldceiling}.
+pair splitting is exactly $(\sqrt{U^{2}+16t^{2}}-U)/2\approx5.612$. The
+Holstein comparison at $X=40$ is below double-precision resolution, not a
+measured gap. The Hubbard bound loses the phonon-dependent suppression.
 
 \emph{Short loops.} Keeping $\Phi_{\beta}$, the two simplest virtual excursions
 rescaled to the same duration have actions that differ by a factor four, and one
@@ -1643,9 +1767,9 @@ directly at $g=2$, the reflection kernels for the four available symmetries have
 smallest eigenvalues
 \begin{equation}
 \begin{aligned}
-&\text{direct, edge bisecting:} && -2.028\times10^{6},\\
-&\text{particle-hole, edge bisecting:} && -4631.7,\\
-&\text{site centred:} && -3.776\times10^{5},\ -4.022\times10^{7}.
+&\text{direct, edge bisecting:} && \approx-2.028\times10^{6},\\
+&\text{particle-hole, edge bisecting:} && \approx-4631.7,\\
+&\text{site centred:} && \approx-3.776\times10^{5},\ \approx-4.022\times10^{7}.
 \end{aligned}
 \label{eq:rp}
 \end{equation}
@@ -1673,28 +1797,28 @@ gives no information about the occupation $n_{z}$ and hence none about the phono
 number in the bare frame, which is the only quantity that enters $P_{\cold}$.
 
 Integrating the electrons out destroys the convexity. On one static site at
-$U=40$, $\tau=1$,
+particle-hole symmetry,
 \begin{equation}
 V_{\mathrm{eff}}(b)=\frac{b^{2}}{2U}-2\tau\ln\Bigl(2\cosh\frac{\beta b}{2}\Bigr),
-\qquad V_{\mathrm{eff}}''(0)=\frac1U-\frac{1}{2\tau}=-0.475<0
-\quad\text{for all }\tau<U/2,
+\qquad V_{\mathrm{eff}}''(0)=\frac1U-\frac{1}{2\tau}<0\quad(\tau<U/2).
 \label{eq:veff}
 \end{equation}
-with symmetric wells at $b\approx\pm U$ and, at $\tilde\mu=0$,
+The curvature is exactly $-0.475$ at $U=40$, $\tau=1$. There are symmetric
+wells at $b\approx\pm U$ in this example. At $\tilde\mu=0$, the one-site
+variance exceeds $U\tau$ by exactly $U^{2}/(1+e^{-\beta U/2})$:
 \begin{equation}
 \operatorname{Var}(b)=\frac{U}{\beta}+\frac{U^{2}}{1+e^{-\beta U/2}}
-=40+\frac{1600}{1+e^{-20}}=1639.9999967>U\tau,
+\underset{U=40,\,\tau=1}{=}40+\frac{1600}{1+e^{-20}}\approx1639.9999967 .
 \label{eq:varb}
 \end{equation}
-which is larger than the static value $U\tau$ by $U^{2}/(1+e^{-\beta U/2})$: exact
-algebra followed by one-site arithmetic. On the dimer at $t=1$, $U=40$, $\tau=1$
+On the dimer at $t=1$, $U=40$, $\tau=1$,
 both directional second derivatives at the origin are negative, with closed forms
-$\frac1U-\frac{\tanh(\beta t/2)}{t}=-0.437117$ in the antisymmetric direction and
-$\frac1U-\frac{\beta}{2\cosh^{2}(\beta t/2)}=-0.368224$ in the symmetric one; at
-$t=4$ the same two closed forms give $-0.216007$ and $-0.010325$. The two wells are the
-double occupancy and the empty site, that is precisely the electronic sector the
-cold manifold was designed to remove, and no convexity estimate survives in its
-presence.
+$\frac1U-\frac{\tanh(\beta t/2)}{t}\approx-0.437117$ in the antisymmetric direction and
+$\frac1U-\frac{\beta}{2\cosh^{2}(\beta t/2)}\approx-0.368224$ in the symmetric one; at
+$t=4$ the same forms give approximately $-0.216007$ and $-0.010325$. The
+two wells correspond to double occupancy and the empty site, both of which
+the cold projection retains in the electronic sector. The full static
+marginal is not log-concave in the stated regime.
 
 \subsection{Route (e): cut Schrieffer-Wolff without the global projection}\label{sub:routee}
 
@@ -1703,7 +1827,7 @@ replaces the global projector by an edge-local one: on a bond whose endpoints ar
 cold, apply $S_{1,e}$; on other bonds, leave the hopping alone, and control the
 difference by a Boltzmann penalty for the hot endpoint.
 
-Three scales defeat it. First, a hot bond keeps $\|V_{e}\|_{\mathrm{op}}=2t$
+Three different estimates enter this route. First, a hot bond keeps $\|V_{e}\|_{\mathrm{op}}=2t$
 unrotated. At $\beta\Omega=1$ the Dyson norm estimate on such a bond gains
 $e^{2t\beta}=e^{2xX}$ against the penalty $e^{-M}\approx e^{-X/64}$; the
 leading exponents cross where
@@ -1711,23 +1835,19 @@ leading exponents cross where
 2x>\tfrac1{64}\quad\Longleftrightarrow\quad x>\tfrac1{128}.
 \label{eq:threshold}
 \end{equation}
-This is a heuristic comparison of norms rather than a proof of defeat. The
-leading gain exponent exceeds the penalty exponent when $x>1/128$; for
-$x\le1/128$ there is no such excess, and this
-comparison by itself obstructs nothing. Since Theorem~\ref{thm:cold} needs
-$x\le2^{-14}$, far below the crossing point, the obstruction inside the
-cold-projected regime is carried by the two mechanisms that follow, neither of
-which is a comparison of norms against the Boltzmann penalty. Second, one
-application of the cut generator leaves a
-residual coupling between the cold sector and the hot pair sector of norm
-$\Theta(x^{2}U)$: on the dimer the one-step residual is $0.4637$ while
-$t^{2}/U=0.4$, so no $e^{-cX}$ factor appears at this order. Third, on a three-site
-chain with $U=40$, $\Omega=10$, $t=4$, $M=1$, the two edge generators cancel the
-cold-to-cold-odd block to within double-precision roundoff but generate the
-cross-commutator
-$[S_{01},V_{12}]+[S_{12},V_{01}]$ with norm $0.984$ into the odd sector and
-$0.534$ directly into $n_{2}>2M$. Cross-commutators are unavoidable whenever hot
-sites are left unrotated, and they carry no exponential smallness.
+This is a heuristic comparison of norms, not a bound on a rotated Gibbs
+activity. The cold theorem's $x\le2^{-14}$ lies below the crossing.
+Two finite calculations test different residuals outside that window;
+they do not establish uniform estimates in the cold regime. In the first,
+one application of the cut generator leaves a cold-to-hot pair coupling
+on the truncated dimer at $U=40$, $t=4$, $\Omega=2$, $M=1$ and
+$N_{\mathrm{ph}}=160$ its norm is about $0.4637$, compared with $t^2/U=0.4$.
+On the three-site chain at $U=40$, $\Omega=10$, $t=4$, $M=1$,
+$N_{\mathrm{ph}}=7$ per mode, $N=2$ and $S_z=0$, the two edge generators cancel
+the cold-to-cold-odd block to within double precision but generate the
+cross-commutator $[S_{01},V_{12}]+[S_{12},V_{01}]$, with norm about $0.984$
+into the odd sector and $0.534$ into $n_2>2M$. These finite examples show
+residuals that a bound on individual rotated edges alone does not control.
 
 \section{Selected proofs}\label{app:proofs}
 \begin{lemma}[single-site hot weight in the bare Lang-Firsov frame]
@@ -1847,11 +1967,9 @@ $2/W+\Omega^{2}(2W/3+\delta)<11/(3W)$. Hence $\Phi[q]\ge3UW/22$.
 \section{Charge-order derivation and contour target}\label{app:cdw-details}
 \subsection{The strong-coupling pseudospin theory, as known results}
 
-Half-filled models of this type have a second strong-coupling limit in which the
-electron pair on a site plays the role of a hard-core boson. It is worth recording
-what is known in that limit, because the same wall that obstructs the pairing
-ceiling obstructs the ordering theorem there, and because the pseudospin picture
-is sometimes offered as an alternative route to a ceiling.
+At half filling an on-site electron pair plays the role of a hard-core
+boson in the strong-coupling theory. The pseudospin description provides
+local inputs, not a full-Gibbs ordering theorem.
 
 On a periodic hypercubic torus with $N=L^{d}$, $d\ge2$, $z=2d$, consider
 \begin{equation}
@@ -1919,8 +2037,9 @@ volume-uniform constants and no phonon cutoff, and that two of the trace inputs
 needed later can be stated and proved in the same setting.
 
 \emph{A bounded Lie-Schwinger generator.} For a bond $b=\{x,y\}$ let
-$P_{b}=P_{x}P_{y}$ with $P_{x}=p_{x,-}+p_{x,+}$ the cold pair-hole projectors,
-and set
+$P_b=P_xP_y$, where $p_{x,-}$ and $p_{x,+}$ project onto the empty and doubly
+occupied site with zero phonons, respectively. Both have rank one.
+Set $P_x=p_{x,-}+p_{x,+}$, $Q_x^h=1-P_x$, and
 \begin{equation}
 A_{b}=(H_{0,b}|_{P_{b}^{\perp}})^{-1}Q_{b}P_{b},\qquad
 S_{b}=A_{b}-A_{b}^{\dagger},\qquad
@@ -1970,7 +2089,7 @@ remainder begins at four hopping events, with
 
 \emph{An explicit local window.} In the window
 \begin{equation}
-\frac U8\le\omega\le\frac U4,\qquad \frac tU\le\frac1{65536\,d^{2}},
+\frac U8\le\omega\le\frac U4,\qquad 0<\frac tU\le\frac1{65536\,d^{2}},
 \label{eq:window}
 \end{equation}
 one has $X\in[4,8]$ and $r\le1/16384$. Jensen's inequality for the Poisson mean
@@ -1982,13 +2101,20 @@ witness $e^{4}>103/3$. Hence
 \|PE_{\ge3}P\|_{2}<\frac{\Delta}{2048},
 \label{eq:window2}
 \end{equation}
-the last comparison being exactly $17\cdot103<194\cdot16$. All constants in
+with the last estimate on a bipartite lattice (in particular an even torus),
+using $17\cdot103<194\cdot16$. At $t=0$ the ratio is undefined and the strict
+comparison with $\Delta/2048$ becomes equality at zero. All constants in
 \eqref{eq:window2} were verified in exact rational arithmetic, and the
 coefficient values in \eqref{eq:fz} were enclosed in rational intervals narrower
 than $10^{-40}$ at $X=\frac1{16},\frac14,1,2,4,8,16$ by two independent
 implementations using different representations.
 
-\emph{A fixed-history trace bound.} Let $D=\min(U/2,\omega)$. On a single site
+\emph{A fixed-history trace bound.} Let $D=\min(U/2,\omega)$ and $H_0=\sum_x h_x$.
+On each interval $i$ choose site labels $a_{i,x}\in\{-,+,h\}$; write
+$p_{x,h}=Q_x^h$ and $E_i=\prod_x p_{x,a_{i,x}}$. At inverse temperature $\beta$,
+each rank-one cold label contributes $\Tr_{\mathcal H_x}(p_{x,\pm}e^{-\beta h_x})=1$
+since the vacuum has energy zero. Using the rank-two label $P_x$ instead
+would give $2$. For the high label at time $v>0$,
 \begin{equation}
 \operatorname{Tr}_{\mathcal H_{x}}\bigl(Q_{x}^{h}e^{-vh_{x}}\bigr)
 =\frac{2\bigl(e^{-vU/2}+e^{-v\omega}\bigr)}{1-e^{-v\omega}}
@@ -2008,6 +2134,11 @@ fixed-history bound
 \exp\Bigl[-\frac D2\sum_{i}\ell_{i}\,\#\{x:\ a_{i,x}=h\}\Bigr].
 \label{eq:schatten}
 \end{equation}
+Indeed, $E_i$ is a projector commuting with $H_0$, so
+$\|A_i\|_{p_i}^{p_i}=\Tr(E_i e^{-\beta H_0})$ is a product of the single-site
+factors at $\beta$. Taking the $1/p_i$ powers gives the displayed exponent.
+The replay checks the high heat trace, not a sum over labels or a normalized
+contour expansion.
 The point of evaluating the heat-trace factors at $\beta$ rather than at the
 individual $\ell_{i}$ is that $\operatorname{Tr}(Q_{x}^{h}e^{-\ell h_{x}})$
 diverges as $\ell\to0^{+}$, so a bound organized by short intervals cannot be
