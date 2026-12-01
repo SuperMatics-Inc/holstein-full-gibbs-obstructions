@@ -35,9 +35,9 @@ jobs:
 
       - name: Check pinned manuscript and unchanged replay inputs
         run: |
-          sha256sum paper/main.tex | grep -qx 'e44411b06d2bc4ea77cf2b6d205adc166958875cd8e1ffb0a8d2a5c0810d75d6  paper/main.tex'
+          sha256sum paper/main.tex | grep -qx 'd42ed3e70ac1784b0bf1677e4da4beef384e2c9d6b77bc4cf432ebd5c12691f4  paper/main.tex'
           sha256sum paper/refs.bib | grep -qx '3dd938c8d0d367ba4c98da5fc78ab01f13d63c27071c966543bf604e04d84be4  paper/refs.bib'
-          sha256sum paper/main.pdf | grep -qx 'ce2829bb672cee90c9781b3104344e5618116b27b87c772c6b268b18b013d993  paper/main.pdf'
+          sha256sum paper/main.pdf | grep -qx 'dcee595a101045b3dc4e829c1c69b0907284d1425f8c39ba9216199f4c6eef66  paper/main.pdf'
           sha256sum replay/README.md | grep -qx '39f94fbca5db3cbe1a143c3f9aa2bc221055b8938be1492db8faa1c0ce7c78d2  replay/README.md'
           sha256sum replay/SHA256SUMS | grep -qx '4aff440767c456b67b8643c23e6f9e4a6c27839af1f6380931509fca3ee60a1e  replay/SHA256SUMS'
           sha256sum replay/replay-kernel.py | grep -qx '9af5e1bed2179fddd360405b75135e65e8f52c8afb6396f84f29d86dc4064254  replay/replay-kernel.py'
@@ -177,9 +177,9 @@ jobs:
       - name: Check the tracked manuscript pins
         run: |
           cp paper/main.pdf /tmp/tracked.pdf
-          sha256sum paper/main.tex | grep -qx 'e44411b06d2bc4ea77cf2b6d205adc166958875cd8e1ffb0a8d2a5c0810d75d6  paper/main.tex'
+          sha256sum paper/main.tex | grep -qx 'd42ed3e70ac1784b0bf1677e4da4beef384e2c9d6b77bc4cf432ebd5c12691f4  paper/main.tex'
           sha256sum paper/refs.bib | grep -qx '3dd938c8d0d367ba4c98da5fc78ab01f13d63c27071c966543bf604e04d84be4  paper/refs.bib'
-          sha256sum /tmp/tracked.pdf | grep -qx 'ce2829bb672cee90c9781b3104344e5618116b27b87c772c6b268b18b013d993  /tmp/tracked.pdf'
+          sha256sum /tmp/tracked.pdf | grep -qx 'dcee595a101045b3dc4e829c1c69b0907284d1425f8c39ba9216199f4c6eef66  /tmp/tracked.pdf'
 
       - name: Rebuild the manuscript with the pinned epoch
         working-directory: paper
@@ -190,7 +190,7 @@ jobs:
           test "$(grep -c 'undefined' main.log)" -eq 0 || { grep -n 'undefined' main.log; exit 1; }
           test "$(grep -c 'Warning' main.log)" -eq 0 || { grep -n 'Warning' main.log; exit 1; }
           pdfinfo main.pdf | tee /tmp/built.info
-          grep -qx 'Pages:[[:space:]]*32' /tmp/built.info
+          grep -qx 'Pages:[[:space:]]*35' /tmp/built.info
           grep -q 'Davis Rens' /tmp/built.info
           sha256sum main.pdf
           pdftotext -enc UTF-8 -raw main.pdf /tmp/built.txt
@@ -203,7 +203,7 @@ jobs:
       - name: The tracked PDF carries the title, identifiers and disclosed status
         run: |
           pdfinfo /tmp/tracked.pdf | tee /tmp/tracked.info
-          grep -qx 'Pages:[[:space:]]*32' /tmp/tracked.info
+          grep -qx 'Pages:[[:space:]]*35' /tmp/tracked.info
           grep -qx 'Title:[[:space:]]*Obstructions to lifting cold-phonon pairing bounds to the full Gibbs state in the Holstein model' /tmp/tracked.info
           grep -qx 'Author:[[:space:]]*Davis Rens, SuperMatics Inc., ORCID 0000-0001-5839-5197' /tmp/tracked.info
           python3 -c 'import pypdf, sys; r = pypdf.PdfReader("/tmp/tracked.pdf"); sys.stdout.write("\n".join(p.extract_text() or "" for p in r.pages))' > /tmp/tracked-pypdf.txt

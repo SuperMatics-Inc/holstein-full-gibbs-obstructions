@@ -7,20 +7,20 @@ below is historical; the current [`MANIFEST.sha256`](MANIFEST.sha256) pins this 
 ## Local readability revision
 
 | File | Size (bytes) | SHA-256 |
-| --- | ---: | --- |
-| `paper/main.tex` | 115434 | `e44411b06d2bc4ea77cf2b6d205adc166958875cd8e1ffb0a8d2a5c0810d75d6` |
+| :-- | --: | :-- |
+| `paper/main.tex` | 124307 | `d42ed3e70ac1784b0bf1677e4da4beef384e2c9d6b77bc4cf432ebd5c12691f4` |
 | `paper/refs.bib` | 7348 | `3dd938c8d0d367ba4c98da5fc78ab01f13d63c27071c966543bf604e04d84be4` |
-| `paper/main.pdf` | 366754 | `ce2829bb672cee90c9781b3104344e5618116b27b87c772c6b268b18b013d993` |
+| `paper/main.pdf` | 385155 | `dcee595a101045b3dc4e829c1c69b0907284d1425f8c39ba9216199f4c6eef66` |
 
-32 pages. MD5: `72041db59ec9615a9f47daf079233cce`. The declared creation date is
+35 pages. MD5: `356ebc1045e89621a33c1b2884de4a20`. The declared creation date is
 `D:20261120000000-00'00'`. The title is the manuscript title; the author metadata is
 `Davis Rens, SuperMatics Inc., ORCID 0000-0001-5839-5197`.
 
-From the checkout root, with Tectonic 0.17.0 and a working Fontconfig configuration:
+From the checkout root, with Tectonic 0.17.0 on `PATH`:
 
 ```sh
 tmp=$(mktemp -d)
-git archive --output="$tmp/source.tar" HEAD
+git -C "$PWD" archive --output="$tmp/source.tar" HEAD
 mkdir "$tmp/source" "$tmp/out"
 tar -xf "$tmp/source.tar" -C "$tmp/source"
 (cd "$tmp/source/paper" && SOURCE_DATE_EPOCH=1795132800 \
@@ -28,11 +28,12 @@ tar -xf "$tmp/source.tar" -C "$tmp/source"
 cmp "$tmp/source/paper/main.pdf" "$tmp/out/main.pdf"
 ```
 
-The tracked PDF was built from the clean source commit `9786203f25091715e774965c99286217e4333a60`.
-A fresh archive of the final commit reproduced those bytes using Windows Tectonic 0.17.0.
-Both archive builds exited 0 with no overfull or underfull boxes, no undefined references
-or citations and no warnings. The two vector graphics are tracked build inputs; the figure
-generator is not required to compile the manuscript. See [the change record](CHANGES-READABLE.md)
+The tracked PDF was built from the clean source commit `f709baeda673e2125ca78a9c112706412ad0d369`
+using Windows Tectonic 0.17.0. The build exited 0 with no overfull or underfull boxes,
+undefined references or citations, `badness 10000` or LaTeX warnings. Fontconfig emitted
+a missing-default-configuration diagnostic on stderr. Poppler and pypdf each recovered
+all 15 text markers and one non-peer-review sentence. The two tracked vector graphics
+are build inputs; the figure generator is not needed to compile. See [the change record](CHANGES-READABLE.md)
 for figure provenance, exact statement corrections and skipped checks.
 
 ## Deposited v1.0.0 bytes (historical)
@@ -83,10 +84,10 @@ released source, bibliography and PDF are the reviewed bytes unchanged.
 
 ## Deposited v1.0.0 replay (historical)
 
-The six scripts need an interpreter of Python 3.12 or later. `replay-cdw.py` and
-`independent-cdw.py` use only the standard library; `replay-kernel.py`, `replay-vtail.py`,
-`replay-fullgibbs.py` and `replay-valley.py` also need NumPy, SciPy, mpmath and sympy. From the
-`replay/` directory of an unpacked release:
+The six scripts need an interpreter of Python 3.12 or later. `independent-cdw.py`
+uses only the standard library; `replay-cdw.py` imports SymPy. Install NumPy,
+SciPy, mpmath and SymPy for the complete set, and `uv` for the kernel mutation
+driver. From the `replay/` directory of an unpacked release:
 
 ```sh
 python -B replay-kernel.py                # exit 0
@@ -137,9 +138,9 @@ sha256sum -c MANIFEST.sha256
 ```
 
 `MANIFEST.sha256` lists every other tracked file, including `replay/SHA256SUMS`.
-The replay manifest lists the seven other files of the replay directory. Both were verified
-against the archived final commit with Python's `hashlib`. The deposited supplement remains
-the archive of the public release tag.
+The replay manifest lists the seven other files of the replay directory. Verify both
+against archive bytes, not rendered text or working-tree line ending conversions. The
+deposited supplement remains the archive of the public release tag.
 
 ## Custody notes
 
@@ -153,7 +154,8 @@ fix or backup file is part of the release.
 
 ## Scope
 
-The scripts check finite arithmetic, in exact rational or outward-interval arithmetic with floats
-never used for admission. They are not certificates for any thermodynamic statement, and passing
-them proves none of the analytic steps of the paper. No pairing ceiling and no bound on any critical
-temperature is proved or disproved, and no released result changes status.
+The replays mix exact identities, rational and outward-interval enclosures,
+finite-cutoff floating-point diagonalizations and sampled thresholds. They are
+not certificates for thermodynamic statements or substitutes for analytic proofs.
+The hot-bond norm comparison is heuristic. The full-Gibbs ceiling and positive-
+temperature charge order remain open.

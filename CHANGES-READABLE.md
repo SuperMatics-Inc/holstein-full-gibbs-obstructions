@@ -1,6 +1,6 @@
 # Readability revision
 
-The opening overview, results table and status map distinguish the cold-projected input, the proved obstructions and the open questions. The cold-projected, free-kernel and bare-frame hot-sector headline statements and their proof sketches remain in the main text. The technical appendix order is: model and operators (`app:model`); distortion-coordinate estimates and locality (`app:valley`); kernel and influence action (`app:kernel`); hot sector and first rotation (`app:hot`); other route estimates (`app:routes`); proofs (`app:proofs`); charge-order details (`app:cdw-details`).
+The opening overview, four results panels and argument map distinguish the cold-projected input, the specified estimates that fail, and the open questions. The cold-projected, free-kernel and bare-frame hot-sector headline statements remain in the main text. The technical appendix order is: model and operators (`app:model`); distortion-coordinate estimates and locality (`app:valley`); kernel and influence action (`app:kernel`); hot sector and first rotation (`app:hot`); other route estimates (`app:routes`); proofs (`app:proofs`); charge-order details (`app:cdw-details`).
 
 The full-Gibbs pairing ceiling, positive-temperature charge order and the normalized charged-skeleton bound remain open. Neither implication between the skeleton bound and the ceiling is proved. The bare Lang-Firsov hot-sector bound is not a bound on the rotated Gibbs state.
 
@@ -21,8 +21,9 @@ from pathlib import Path
 import re
 import subprocess
 
-old = subprocess.check_output(["git", "show", "origin/main:paper/main.tex"])
-new = Path("paper/main.tex").read_bytes()
+repo = Path.cwd()
+old = subprocess.check_output(["git", "-C", str(repo), "show", "origin/main:paper/main.tex"])
+new = (repo / "paper/main.tex").read_bytes()
 
 def blocks(source, env):
     name = env.encode("ascii")
@@ -36,27 +37,30 @@ for env in ("theorem", "lemma", "proposition", "corollary", "conjecture",
     left, right = (blocks(source, env) for source in (old, new))
     transform = (lambda block: block) if env == "quote" else normalize
     matches = Counter(map(transform, left)) & Counter(map(transform, right))
-    print(env, len(left), len(right), sum(matches.values()))
+    raw = Counter(left) & Counter(right)
+    print(env, len(left), len(right), sum(matches.values()), sum(raw.values()))
 ```
 
-Observed output (baseline, revised, matches):
+Observed output (baseline, revised, normalized matches, byte-for-byte matches):
 
 ```text
-theorem 10 10 6
-lemma 1 1 0
-proposition 2 2 2
-corollary 0 0 0
-conjecture 0 0 0
-definition 1 1 1
-observation 0 0 0
-remark 0 0 0
-proof 5 5 5
-equation 65 66 64
-align 1 1 1
-quote 2 2 2
+theorem 10 10 5 5
+lemma 1 1 0 0
+proposition 2 2 2 2
+corollary 0 0 0 0
+conjecture 0 0 0 0
+definition 1 1 1 1
+observation 0 0 0 0
+remark 0 0 0 0
+proof 5 5 5 5
+equation 65 68 60 60
+align 1 1 1 1
+quote 2 2 2 2
 ```
 
-Nine of the fourteen theorem-like blocks match; the other five are listed below. The five explicit proof environments match under the same normalization. Of the displayed equations, the equation labeled `eq:valleyground` changes, and `eq:general-threshold` is added. The four original `\[...\]` displays match; one WKB definition is added. Both open-problem quote blocks and the manuscript's AI-use, non-peer-review and data-availability passages are byte-identical, as is the README review and AI-use paragraph. The baseline has no separate funding, acknowledgments or competing-interest statement.
+Eight of the fourteen theorem-like blocks match byte-for-byte; the other six are listed below. All five explicit proof environments, both quote blocks and the one `align` block match byte-for-byte. The five changed labelled equations are `eq:valleyground`, `eq:window`, `eq:rp`, `eq:veff` and `eq:varb`; the three added labelled equations give the matrix operator, heat trace and sufficient threshold. The manuscript AI-use, non-peer-review and data-availability passages, and the README review and AI-use paragraph, are byte-identical. The baseline has no separate funding, acknowledgments or competing-interest statement.
+
+The four baseline `\[...\]` displays are retained; five new displays give the action and intermediate proof steps. The appendix for the static one-site witness now identifies the empty and doubly occupied states as retained electronic states of the cold projection, not removed states.
 
 ## Statement corrections
 
@@ -78,7 +82,7 @@ The graph extension needs positive degree: an isolated vertex has no incident ho
 
 ### `thm:valleyground`
 
-Round the lower bound down rather than up. Numerical evaluation of the displayed WKB expression gives approximately `0.6553266741984957`; this evaluation is not a new interval certificate.
+Round the lower bound down rather than up. Integer square-root enclosures at the endpoints, with concavity of $\sqrt{c_0(x)}$, prove the uniform scalar lower bound; the frozen replay only samples it. The fixed-$x$ sharpness assertion is removed. Appendix B gives a one-sided upper bound, not a matching spectral lower bound.
 
 ```diff
 --- baseline
@@ -88,24 +92,59 @@ Round the lower bound down rather than up. Numerical evaluation of the displayed
 -c_{0}(x)=\tfrac12\,c_{\mathrm{WKB}}\bigl(x,\tfrac18\bigr)\ge0.655327 .
 +c_{0}(x)=\tfrac12\,c_{\mathrm{WKB}}\bigl(x,\tfrac18\bigr)\ge0.655326 .
  \label{eq:valleyground}
+ \end{equation}
+-As $X\to\infty$ at fixed $x$ the sharp exponent
+-$c_{\mathrm{WKB}}(x,0)$ is attained up to $O(X^{-1/4})$.
+ \end{theorem}
+```
+
+Replacement bound in the Appendix B proof:
+
+```tex
+\paragraph{Fixed-$x$ action.} As $X\to\infty$ at fixed $x$, the gap has an
+upper bound with exponent $c_{\mathrm{WKB}}(x,0)-O(X^{-1/4})$.
+```
+
+### `thm:valleydoublets`
+
+The level index is discrete.
+
+```diff
+-Fix $\kappa\in[0,1)$ and $x=t/U\in(0,1/4]$, and let $k\ge0$ obey
++Fix $\kappa\in[0,1)$ and $x=t/U\in(0,1/4]$, and let the integer $k\ge0$ obey
 ```
 
 ### `thm:valleyexcursion`
 
-The first and second profile derivatives scale as $(U\Omega)^{-1/2}$ and $(U\Omega)^{-1}$, respectively. The constant depends on the fixed profile, not uniformly on arbitrary cutoffs.
+The all-temperature bound is for the canonical dimer; the wall estimates are asymptotic estimates for normalized singlet eigenstates at fixed $x,\kappa$. The first and second profile derivatives scale as $(U\Omega)^{-1/2}$ and $(U\Omega)^{-1}$, respectively. The constant depends on the fixed profile. The thermal exponent is an excursion penalty in an upper probability bound, not a demonstrated cost for each individual crossing.
 
 ```diff
---- baseline
-+++ readable
-@@ -13,4 +13,6 @@
- eigenstates decays as $O(e^{-c(x,\kappa)X})$ with no non-degeneracy assumption,
+-For every $\beta>0$, including $\beta\Omega\lesssim1$, and every
+-$\kappa\in(0,1)$,
++For the canonical two-electron dimer with $0<x\le1/4$, for every $\beta>0$
++and $\kappa\in(0,1)$,
+```
+
+The intervening equation `eq:valleyexcursion` is unchanged.
+
+```diff
+-In the same regime the pair-transfer overlap between any two sub-barrier
+-eigenstates decays as $O(e^{-c(x,\kappa)X})$ with no non-degeneracy assumption,
 -for cutoffs in $C^{2}(\mathbb{R};[0,1])$ the wall commutator obeys
 -$\|[H_{r},\chi_{R}]\psi_{k}\|_{L^{2}}\le C'_{\mathrm{com}}(x,\kappa)U\,
-+for a fixed smooth wall profile $\chi_R(r)=f(r/\sqrt{U\Omega})$ with
-+$f\in C^{2}(\mathbb R;[0,1])$, $f=0$ on $(-\infty,-1/2]$ and $f=1$ on
-+$[1/2,\infty)$, the wall commutator obeys
-+$\|[H_{r},\chi_{R}]\psi_{k}\|_{L^{2}}\le C'_{\mathrm{com}}(x,\kappa,f)U\,
- e^{-c(x,\kappa)X/2}$, the half exponent being the square root of the Agmon bound
+-e^{-c(x,\kappa)X/2}$, the half exponent being the square root of the Agmon bound
+-on each local integral that enters it,
+-and crossing a single valley wall costs at least
+-$\beta(1-\gamma)\kappa B_{\mathrm{dimer}}$, that is $\Theta(\beta U)$, not
+-$\Theta(\beta\Omega)$.
++Fix a wall $\chi_R(r)=f(r/\sqrt{U\Omega})$ with
++$f\in C^2(\mathbb R;[0,1])$, $f=0$ on $(-\infty,-1/2]$ and $f=1$ on $[1/2,\infty)$.
++At fixed $x,\kappa$ as $X\to\infty$, the pair-transfer overlap between any two
++normalized sub-barrier singlet eigenstates is $O(e^{-c(x,\kappa)X})$, and
++$\|[H_r,\chi_R]\psi_k\|_{L^2}\le C'_{\mathrm{com}}(x,\kappa,f)Ue^{-c(x,\kappa)X/2}$,
++with no non-degeneracy assumption. The exponential penalty in the singlet
++excursion estimate is $\beta(1-\gamma)\kappa B_{\mathrm{dimer}}=\Theta(\beta U)$
++at fixed $x,\kappa,\gamma$.
 ```
 
 ### `thm:valleytensor`
@@ -136,16 +175,53 @@ The phonon-number sector is indexed by a nonnegative integer cutoff.
  \begin{equation}
 ```
 
+### `eq:window` and `eq:schatten`
+
+At zero hopping the ratio is undefined and the strict remainder comparison is equality at zero. The compressed remainder uses bipartiteness. The fixed-history inequality itself is unchanged; its labels are now explicitly resolved. Summing the two cold labels before the trace would give two per cold site, not one.
+
+```diff
+-\frac U8\le\omega\le\frac U4,\qquad \frac tU\le\frac1{65536\,d^{2}},
++\frac U8\le\omega\le\frac U4,\qquad 0<\frac tU\le\frac1{65536\,d^{2}},
+```
+
+The missing label definition is supplied by these lines:
+
+```tex
+On each interval $i$ choose site labels $a_{i,x}\in\{-,+,h\}$; write
+$p_{x,h}=Q_x^h$ and $E_i=\prod_x p_{x,a_{i,x}}$. At inverse temperature $\beta$,
+each rank-one cold label contributes $\Tr_{\mathcal H_x}(p_{x,\pm}e^{-\beta h_x})=1$
+since the vacuum has energy zero. Using the rank-two label $P_x$ instead
+would give $2$.
+```
+
+### `eq:rp`, `eq:veff`, and `eq:varb`
+
+Rounded reflection eigenvalues and variance are approximations. The sample curvature is exact at the stated parameters, not constant throughout $\tau<U/2$.
+
+```diff
+-&\text{direct, edge bisecting:} && -2.028\times10^{6},\\
+-&\text{particle-hole, edge bisecting:} && -4631.7,\\
+-&\text{site centred:} && -3.776\times10^{5},\ -4.022\times10^{7}.
++&\text{direct, edge bisecting:} && \approx-2.028\times10^{6},\\
++&\text{particle-hole, edge bisecting:} && \approx-4631.7,\\
++&\text{site centred:} && \approx-3.776\times10^{5},\ \approx-4.022\times10^{7}.
+-\qquad V_{\mathrm{eff}}''(0)=\frac1U-\frac{1}{2\tau}=-0.475<0
+-\quad\text{for all }\tau<U/2,
++\qquad V_{\mathrm{eff}}''(0)=\frac1U-\frac{1}{2\tau}<0\quad(\tau<U/2).
+-=40+\frac{1600}{1+e^{-20}}=1639.9999967>U\tau,
++\underset{U=40,\,\tau=1}{=}40+\frac{1600}{1+e^{-20}}\approx1639.9999967 .
+```
+
 ## Supporting corrections
 
 - The local projector identity is $E+E_{\mathrm{eq}}=(\mathbf{1}-o_z)(\mathbf{1}-o_w)\ge\mathbf{1}-o_z-o_w$. The Duhamel simplex identity includes $e^{-\beta E}$ on the left. The dimer Duhamel constants, graph theorem and normalized first-order channel limit $1/4$ are stated separately.
-- The WKB definitions make the action and turning point explicit in $s=r/U$. The sufficient threshold in `eq:general-threshold` is transcribed from `thm1_general_thresholds` in the frozen [`replay/replay-valley.py`](replay/replay-valley.py), not derived or independently certified in this revision.
+- Appendix B specifies the full relative singlet matrix. The least potential eigenvalue bounds its form; it does not replace the kinetic operator. The weighted strip estimates control both mass and derivative, and a parity-flipping trial space gives the splitting bounds with explicit sufficient thresholds and prefactors. The thermal excursion bound uses a heat-trace numerator estimate and a partition-function lower bound. The integer-grid scalar calculation confirms the endpoint enclosures separately from the frozen threshold samples.
 - The leading hot-bond norm comparison at $\beta\Omega=1$ and $x>1/128$ is not a comparison of the cold theorem's gain and penalty for $x\le 2^{-14}$. The revised text also locates intra-valley dynamics in the stated $\beta t^2/U\gg 1$ regime, distinguishes energy-resolving inversion from a bounded electronic rotation, and clarifies the projector pullback and operator domains used in the rotation.
 
 ## Build and custody
 
-[`paper/main.pdf`](paper/main.pdf) grows from 28 to 32 pages. SHA-256: `ce2829bb672cee90c9781b3104344e5618116b27b87c772c6b268b18b013d993`. The tracked bytes came from a clean archive of source commit `9786203f25091715e774965c99286217e4333a60`. A separate clean archive of the final commit reproduced those bytes with Windows Tectonic 0.17.0 and `SOURCE_DATE_EPOCH=1795132800`. All 32 pages were rendered at 2× and inspected; the two archive builds had no box warnings, undefined references or undefined citations. See [`BUILD.md`](BUILD.md) for the build recipe and metadata.
+[`paper/main.pdf`](paper/main.pdf) is 35 pages, up from 32 in the previous local revision and 28 in the deposit. SHA-256: `dcee595a101045b3dc4e829c1c69b0907284d1425f8c39ba9216199f4c6eef66`. The tracked bytes came from a clean archive of source commit `f709baeda673e2125ca78a9c112706412ad0d369` with Windows Tectonic 0.17.0 and `SOURCE_DATE_EPOCH=1795132800`. All 35 pages were rendered at 2× and inspected. Pages 2 and 3 contain running prose, Figure 2 stays in the main text on page 10, and the appendices begin on page 14. [`BUILD.md`](BUILD.md) gives the clean-archive byte-comparison recipe and metadata.
 
-Both checksum manifests were checked against the final archive. The eight files under `replay/`, including its manifest, are byte-identical to `origin/main`. Hosted Ubuntu CI, the scientific replays and the mutation suites were not run for this revision. The source audit and build checks are not independent mathematical review.
+The eight files under `replay/`, including its manifest, are byte-identical to `origin/main`. The root manifest covers the revised tree; the replay manifest retains the release digests. Hosted Ubuntu CI, the scientific replays and the mutation suites were not run for this revision. The source audit and build checks are not independent mathematical review.
 
 The public preprint DOI `10.5281/zenodo.24419885` and supplement DOI `10.5281/zenodo.24419889` still identify v1.0.0, 21 November 2026. The tracked PDF is an untagged revision, not a new deposit.
