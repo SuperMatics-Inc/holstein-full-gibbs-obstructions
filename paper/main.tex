@@ -318,14 +318,14 @@ for the rotated Gibbs state is open.
 \item \emph{Neutral history.} Once the electronic history is summed rather than
 upper bounded, the weight of a chronology does not factorize over disjoint time
 segments, and neutral excursions can enhance rather than suppress a charged
-transfer. Section~\ref{sec:kernel} makes this quantitative. A cluster expansion
-on the exact influence functional must resum these neutral histories against the
-true partition function instead of multiplying free kernels.
+transfer. Section~\ref{sec:kernel} makes this quantitative. An expansion
+using the exact influence action would need to control the neutral histories
+with the true partition function in the denominator.
 \end{enumerate}
 
-The five route families of Section~\ref{sec:routes} fail for reasons (i) and (ii)
-chiefly, with (iii) deciding the fate of the one route that survives them, the
-cutoff-free kernel route of Section~\ref{sec:kernel}.
+The estimates in Section~\ref{sec:routes} encounter the first two problems.
+Nonfactorization blocks the product of free kernels in Section~\ref{sec:kernel},
+not a possible resummation of the interacting histories.
 
 
 \section{Five route families and their obstructions}
@@ -687,16 +687,15 @@ Theorem~\ref{thm:family}, Proposition~\ref{prop:loop} and
 Theorem~\ref{thm:plateau} is reproduced by one script, the witnesses of
 Section~\ref{sec:routes} by a second, the channel coefficients
 \eqref{eq:wLF} through \eqref{eq:wlimit} together with the dimer diagonalization of
-Section~\ref{sec:vtail} by a third, the coefficients, identities, window
-constants and trace witnesses of Section~\ref{sec:cdw} by a fourth and an
-independent fifth, and the Born-Oppenheimer surfaces, the splitting thresholds,
-the oscillator-basis diagonalization of the dimer and the locality witness of
-Section~\ref{sec:valley} by a sixth. The route-witness script, the charge-order
-script and the distortion-valley script in addition reject deliberately broken
-variants, nine, twelve and six respectively, each of which must fail. All six are
-included in the supplement with instructions, and each exits with status zero
-when run standalone. The scripts are checks of finite arithmetic; they are not
-certificates for any thermodynamic statement.
+Section~\ref{sec:vtail} by a third. Two charge-order scripts check local
+coefficients, identities and window constants; they check the high heat trace,
+not the resolved-label argument or a normalized contour expansion. The sixth
+script checks the distortion surfaces, samples the splitting thresholds and
+computes finite-cutoff dimer gaps and a locality witness. The uniform threshold
+is derived in Appendix~\ref{app:valley}, not inferred from those samples.
+The route, charge-order and valley scripts include tests against nine, twelve
+and six deliberately broken variants, respectively. These checks do not
+certify any thermodynamic statement.
 
 \paragraph{Relation to the released results.} The cold-projected ceiling of
 \cite{largeu} is used as an input and is not re-derived. The obstruction families
