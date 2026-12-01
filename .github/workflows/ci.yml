@@ -33,11 +33,11 @@ jobs:
           python -c "import numpy, scipy, mpmath, sympy; print(numpy.__version__, scipy.__version__, mpmath.__version__, sympy.__version__)"
           uv --version
 
-      - name: Pinned sources match the review
+      - name: Check pinned manuscript and unchanged replay inputs
         run: |
-          sha256sum paper/main.tex | grep -qx '33a4f4b7fcb6d5c1cb98cc6e83197f183f1cf31e6989a36669ad826431c904ac  paper/main.tex'
-          sha256sum paper/refs.bib | grep -qx 'a0259a202f20c81d9e990ea90911c6e7ac482a48b7fd000c39e9cbd3bd236ff9  paper/refs.bib'
-          sha256sum paper/main.pdf | grep -qx '665157947d8961217954cf75249254f247553a83d4f65597fd7dc9f4edd3fc8f  paper/main.pdf'
+          sha256sum paper/main.tex | grep -qx 'e44411b06d2bc4ea77cf2b6d205adc166958875cd8e1ffb0a8d2a5c0810d75d6  paper/main.tex'
+          sha256sum paper/refs.bib | grep -qx '3dd938c8d0d367ba4c98da5fc78ab01f13d63c27071c966543bf604e04d84be4  paper/refs.bib'
+          sha256sum paper/main.pdf | grep -qx 'ce2829bb672cee90c9781b3104344e5618116b27b87c772c6b268b18b013d993  paper/main.pdf'
           sha256sum replay/README.md | grep -qx '39f94fbca5db3cbe1a143c3f9aa2bc221055b8938be1492db8faa1c0ce7c78d2  replay/README.md'
           sha256sum replay/SHA256SUMS | grep -qx '4aff440767c456b67b8643c23e6f9e4a6c27839af1f6380931509fca3ee60a1e  replay/SHA256SUMS'
           sha256sum replay/replay-kernel.py | grep -qx '9af5e1bed2179fddd360405b75135e65e8f52c8afb6396f84f29d86dc4064254  replay/replay-kernel.py'
@@ -149,7 +149,7 @@ jobs:
           echo "all six scripts, the kernel mutants, the vtail mutants, the cdw mutants and the valley mutants passed on the unpacked archive"
 
   paper:
-    name: Build the manuscript with Tectonic and verify the released PDF
+    name: Build the manuscript with Tectonic and verify the tracked PDF
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -174,12 +174,12 @@ jobs:
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
           "$HOME/.local/bin/tectonic" --version
 
-      - name: Released bytes match the review
+      - name: Check the tracked manuscript pins
         run: |
-          cp paper/main.pdf /tmp/released.pdf
-          sha256sum paper/main.tex | grep -qx '33a4f4b7fcb6d5c1cb98cc6e83197f183f1cf31e6989a36669ad826431c904ac  paper/main.tex'
-          sha256sum paper/refs.bib | grep -qx 'a0259a202f20c81d9e990ea90911c6e7ac482a48b7fd000c39e9cbd3bd236ff9  paper/refs.bib'
-          sha256sum /tmp/released.pdf | grep -qx '665157947d8961217954cf75249254f247553a83d4f65597fd7dc9f4edd3fc8f  /tmp/released.pdf'
+          cp paper/main.pdf /tmp/tracked.pdf
+          sha256sum paper/main.tex | grep -qx 'e44411b06d2bc4ea77cf2b6d205adc166958875cd8e1ffb0a8d2a5c0810d75d6  paper/main.tex'
+          sha256sum paper/refs.bib | grep -qx '3dd938c8d0d367ba4c98da5fc78ab01f13d63c27071c966543bf604e04d84be4  paper/refs.bib'
+          sha256sum /tmp/tracked.pdf | grep -qx 'ce2829bb672cee90c9781b3104344e5618116b27b87c772c6b268b18b013d993  /tmp/tracked.pdf'
 
       - name: Rebuild the manuscript with the pinned epoch
         working-directory: paper
@@ -190,25 +190,25 @@ jobs:
           test "$(grep -c 'undefined' main.log)" -eq 0 || { grep -n 'undefined' main.log; exit 1; }
           test "$(grep -c 'Warning' main.log)" -eq 0 || { grep -n 'Warning' main.log; exit 1; }
           pdfinfo main.pdf | tee /tmp/built.info
-          grep -qx 'Pages:[[:space:]]*28' /tmp/built.info
+          grep -qx 'Pages:[[:space:]]*32' /tmp/built.info
           grep -q 'Davis Rens' /tmp/built.info
           sha256sum main.pdf
-          pdftotext -raw main.pdf /tmp/built.txt
-          pdftotext -raw /tmp/released.pdf /tmp/released.txt
+          pdftotext -enc UTF-8 -raw main.pdf /tmp/built.txt
+          pdftotext -enc UTF-8 -raw /tmp/tracked.pdf /tmp/tracked.txt
           tr -d ' \n\t\r' < /tmp/built.txt > /tmp/built.flat
-          tr -d ' \n\t\r' < /tmp/released.txt > /tmp/released.flat
-          cmp /tmp/built.flat /tmp/released.flat
-          echo "the rebuilt text equals the released text"
+          tr -d ' \n\t\r' < /tmp/tracked.txt > /tmp/tracked.flat
+          cmp /tmp/built.flat /tmp/tracked.flat
+          echo "the rebuilt text equals the tracked text"
 
-      - name: The released PDF carries the title, identifiers and disclosed status
+      - name: The tracked PDF carries the title, identifiers and disclosed status
         run: |
-          pdfinfo /tmp/released.pdf | tee /tmp/released.info
-          grep -qx 'Pages:[[:space:]]*28' /tmp/released.info
-          grep -qx 'Title:[[:space:]]*Obstructions to lifting cold-phonon pairing bounds to the full Gibbs state in the Holstein model' /tmp/released.info
-          grep -qx 'Author:[[:space:]]*Davis Rens, SuperMatics Inc., ORCID 0000-0001-5839-5197' /tmp/released.info
-          python3 -c 'import pypdf, sys; r = pypdf.PdfReader("/tmp/released.pdf"); sys.stdout.write("\n".join(p.extract_text() or "" for p in r.pages))' > /tmp/released-pypdf.txt
-          PYTHONDONTWRITEBYTECODE=1 python3 ci/verify_text.py /tmp/released-pypdf.txt
-          PYTHONDONTWRITEBYTECODE=1 python3 ci/verify_text.py /tmp/released.txt
+          pdfinfo /tmp/tracked.pdf | tee /tmp/tracked.info
+          grep -qx 'Pages:[[:space:]]*32' /tmp/tracked.info
+          grep -qx 'Title:[[:space:]]*Obstructions to lifting cold-phonon pairing bounds to the full Gibbs state in the Holstein model' /tmp/tracked.info
+          grep -qx 'Author:[[:space:]]*Davis Rens, SuperMatics Inc., ORCID 0000-0001-5839-5197' /tmp/tracked.info
+          python3 -c 'import pypdf, sys; r = pypdf.PdfReader("/tmp/tracked.pdf"); sys.stdout.write("\n".join(p.extract_text() or "" for p in r.pages))' > /tmp/tracked-pypdf.txt
+          PYTHONDONTWRITEBYTECODE=1 python3 ci/verify_text.py /tmp/tracked-pypdf.txt
+          PYTHONDONTWRITEBYTECODE=1 python3 ci/verify_text.py /tmp/tracked.txt
 
       - name: Public prose safeguards
         run: |
@@ -233,4 +233,6 @@ jobs:
             paper/main.pdf
             paper/main.tex
             paper/refs.bib
+            paper/figures/argument-map.pdf
+            paper/figures/directed-kernel-bound.pdf
           if-no-files-found: error

@@ -1,4 +1,4 @@
-"""Check that a released PDF carries the manuscript's title, identifiers and constants.
+"""Check that the tracked PDF carries the manuscript's title, identifiers and constants.
 
 Usage: python3 ci/verify_text.py <extracted-text-file>
 
@@ -23,7 +23,7 @@ MARKERS = [
     "Koteck",  # a cited work appears in the bibliography
     "Lang-Firsov",  # the frame in which the hot-sector theorem is stated
     # the ground-doublet constant and the hot-sector constant
-    "0.655327",
+    "0.655326",
     "1/4096",
     # the facing-plateau constant
     "3/22",

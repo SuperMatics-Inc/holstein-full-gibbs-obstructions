@@ -1,18 +1,29 @@
 # Obstructions to lifting cold-phonon pairing bounds to the full Gibbs state in the Holstein model
+
+For the spinful Holstein model with strong on-site attraction relative to the phonon frequency, a released pairing-temperature bound is known only after restricting to even occupations and a bounded phonon number. This note leaves open whether the bound holds for the full Gibbs state and does not establish a phase transition or material claim. It identifies five specified proof estimates that fail, a dimer distortion bound that does not solve the lattice locality step, and a full-Gibbs hot-sector lower bound. The related positive-temperature charge-order question also remains open.
+
+![Status map of the argument and open questions](paper/figures/argument-map.png)
+
+| Finding | Scope | Status |
+| :-- | :-- | :-- |
+| Cold-projected pairing ceiling | Even site occupations and phonon number at most `M` | input |
+| Five route estimates | Explicit witnesses at the stated parameters; hot-bond norm comparison heuristic | exact or computed as stated |
+| Distortion-coordinate bounds | Dimer splitting and volume-uniform barrier, under stated hypotheses | proved |
+| Hot-sector population | Dimer and stated graph classes, in fixed temperature windows | proved |
+| Full-Gibbs pairing ceiling and charge order | Both questions remain unresolved | open |
+
 Research record: [Obstructions to lifting cold-phonon pairing bounds to the full Gibbs state in the Holstein model](https://supermatics.io/research/full-gibbs-pairing-obstructions).
 
-Davis Rens, SuperMatics Inc., [ORCID 0000-0001-5839-5197](https://orcid.org/0000-0001-5839-5197)
+Davis Rens, SuperMatics Inc., [davisrens@gmail.com](mailto:davisrens@gmail.com), [ORCID 0000-0001-5839-5197](https://orcid.org/0000-0001-5839-5197)
 
 | | |
-| --- | --- |
+| :-- | :-- |
 | Preprint | [10.5281/zenodo.24419885](https://doi.org/10.5281/zenodo.24419885) |
 | Replay supplement | [10.5281/zenodo.24419889](https://doi.org/10.5281/zenodo.24419889) |
-| Version | 1.0.0, 21 November 2026 |
-| Manuscript | [`paper/main.pdf`](paper/main.pdf), 28 pages |
+| Version | Public preprint 1.0.0, 21 November 2026; readable revision untagged |
+| Manuscript | [Local readable PDF](paper/main.pdf), 32 pages; the deposited PDF has 28 pages |
 
-This repository is the tagged release tree of that preprint. It holds the reviewed
-manuscript source, the released PDF and the complete replay supplement, pinned byte for
-byte through [`MANIFEST.sha256`](MANIFEST.sha256) and [`replay/SHA256SUMS`](replay/SHA256SUMS).
+This checkout preserves the public release's replay supplement and includes an untagged readability revision. The two DOIs still identify version 1.0.0. The local PDF is neither a new deposit nor an independently reviewed revision. The [change record](CHANGES-READABLE.md) records the statement audit and exact corrections. [`MANIFEST.sha256`](MANIFEST.sha256) pins the current checkout; [`replay/SHA256SUMS`](replay/SHA256SUMS) is unchanged from the release.
 
 ## What the paper does
 
@@ -34,33 +45,32 @@ surviving route must control, and isolates the remaining statement.
    bound carrying the same `exp(-(U/Omega) coth(beta Omega/4))` exponent, but the influence
    weight of an electron history does not factorize over disjoint time segments: an explicit
    legal history with four bond charges has conditional log weight exceeding the free
-   directed maximum by at least `3/4` for all `U/Omega >= 20` at `beta Omega = 1`, and a
-   closed four-hop pair-return loop costs action at most `3` independently of `U/Omega`. A
+   directed maximum by at least `3/4` for all `U/Omega >= 20` at `beta Omega = 1`, and the
+   specified closed four-hop pair-return loop costs action at most `3` independently of `U/Omega`. A
    facing-plateau lemma survives with the weaker constant `3/22` and does not add along a
    spatial skeleton.
 3. **A sixth route in the distortion coordinate.** Distortion coordinates remove the cold
    projection at the level of the two-site problem and give a non-asymptotic splitting
    bound, an excursion bound at every temperature and a volume-uniform many-body barrier
-   bound, with ground-doublet constant `c_0 >= 0.655327` verified in exact outward-interval
-   arithmetic. The route stops at the same locality step, because local valley projectors
-   leak at order `t^2/U` rather than exponentially.
+   bound with the replacement sign condition below. The ground-doublet constant is
+   conservatively rounded down to `c_0 >= 0.655326`. The route stops at locality:
+   the valley-projector witness leaks at order `t^2/U` rather than exponentially.
 4. **The hot sector in the full Gibbs state.** In the bare Lang-Firsov frame the population
    of the hot region `N_z > M` is at least `c_2 (t/U)^2` with `c_2 = 1/4096`, on the dimer
-   and, with volume-uniform constants, on every torus and every finite vertex-transitive
-   regular graph, at every temperature in a fixed window and for all hopping below an
-   explicit power of `Omega^3/U^2`; a separate second-order Duhamel calculation on the dimer
-   gives the same conclusion with a different constant. The channel weight of a first-order
-   virtual transfer tends to `1/4` both in the bare frame and after the first
-   Schrieffer-Wolff rotation, so that rotation removes the electronic gap from the
-   denominator and leaves the virtual cloud intact.
+   and, with volume-uniform constants, on nearest-neighbour tori (`d >= 1`, `L >= 3`,
+   degree `q = 2d`) and finite vertex-transitive simple graphs of degree `q >= 1`,
+   at particle-hole symmetry in the stated fixed `beta Omega` window and explicit
+   small-`Omega/U` and `t < c_1 Omega^3/U^2` windows. A separate dimer Duhamel bound
+   has its own constants. The normalized first-order virtual channel tends to `1/4`
+   in both frames; this does not give a Gibbs lower bound after the first rotation.
 5. **Charge order, from the other side.** The strong-coupling pseudospin theory of the same
    model is a known easy-axis model; this note adds the first full-Fock transform, an
    explicit local frequency window and a fixed-history trace bound. Positive-temperature
    charge order remains open at a decorated-contour lemma that the nearest rigorous theorem
    cannot supply.
 
-The open problem for the ceiling is stated precisely in the paper as a normalized
-charged-skeleton influence bound.
+The paper isolates a normalized charged-skeleton influence bound as an open target.
+It proves neither that this bound implies the full-Gibbs ceiling nor that the ceiling requires it.
 
 ## What the paper does not claim
 
@@ -72,13 +82,25 @@ questions. The finite arithmetic witnesses are checked by the replay scripts; th
 finite arithmetic, not analysis, and they are not certificates for any thermodynamic
 statement.
 
+## Errata in the local manuscript
+
+- The graph extension excludes isolated vertices (`q >= 1`); the single-site entropy bound takes an integer phonon cutoff `M >= 0`.
+- The ground-doublet bound uses `0.655326`, not the upward-rounded `0.655327`.
+- The excursion commutator uses a fixed `C^2` profile with wall width `sqrt(U Omega)`, not an arbitrary cutoff.
+- At nonzero chemical potential, the barrier comparison applies for replacements `|v'_x| = U` with `mu v'_x <= 0` on the modified sites. At `mu = 0` either sign is allowed. The revised proof uses pinching and bounds the trace norm of the omitted edges.
+
+See the [exact old and new text](CHANGES-READABLE.md#statement-corrections). The replay files are unchanged and do not certify the analytic corrections.
+
 ## Contents
 
 | Path | What it is |
-| --- | --- |
-| `paper/main.pdf` | The released manuscript, 28 pages. |
+| :-- | :-- |
+| `paper/main.pdf` | Local readability revision, built from a clean Git archive, 32 pages. |
 | `paper/main.tex` | The LaTeX source that produces that PDF. |
 | `paper/refs.bib` | The bibliography. |
+| `paper/figures/argument-map.pdf` and `.png` | Vector schematic and PNG export of the overview status map. |
+| `paper/figures/directed-kernel-bound.pdf` and `.png` | Vector plot and PNG export of the free directed-kernel bound at `U/Omega = 20`. |
+| `paper/figures/generate_figures.py` | Reproducible source for both vector figures and PNG exports. |
 | `replay/README.md` | What each replay script checks, how to run it and its byte custody. |
 | `replay/replay-kernel.py` | Kernel route: oscillator traces, directed kernel bound, the four-charge counterexample history, the four-hop loop, the facing-plateau constant `3/22`. |
 | `replay/replay-vtail.py` | Hot sector: channel limits, exact CAR blocks, the Duhamel route, eight converged dimer diagonalizations. |
@@ -89,6 +111,7 @@ statement.
 | `replay/SHA256SUMS` | Pins for the seven other files of the replay directory. |
 | `MANIFEST.sha256` | Pins for every other tracked file of this repository. |
 | `CLAIMS.md` | The claim list, with each statement's status and the evidence that supports it. |
+| `CHANGES-READABLE.md` | Reorganization, figure sources, exact statement changes and verification record. |
 | `BUILD.md` | How the PDF is built, with the compiler version, the pinned inputs and the observed log counts. |
 | `CITATION.cff` | Citation metadata for the preprint and the supplement. |
 | `LICENSE` | Apache-2.0 for the code, CC-BY-4.0 for the manuscript, as stated in its first lines. |
@@ -139,22 +162,22 @@ cd paper
 SOURCE_DATE_EPOCH=1795132800 tectonic -X compile --keep-logs main.tex
 ```
 
-`Tectonic 0.17.0` with that fixed epoch reproduces the released PDF; the log has no
-overfull box, no underfull box, no undefined reference and no warning. [`BUILD.md`](BUILD.md)
-records the compiler, the driver, the pinned epoch and the digest of every build input.
+Tectonic 0.17.0 and the fixed epoch reproduced the local PDF byte for byte from independent
+clean commit archives. The builds had no box warnings or undefined references or citations.
+[`BUILD.md`](BUILD.md) records the clean-archive recipe, digests and the separate v1.0.0 record.
 
 ### Continuous integration
 
 [`.github/workflows/ci.yml`](.github/workflows/ci.yml) pins the Tectonic release it
-installs, rebuilds the manuscript, checks the rebuilt text against the released PDF,
-verifies both manifests, builds the release archive from the commit, unpacks it and runs all
+installs, rebuilds the manuscript, checks the rebuilt text against the tracked PDF,
+verifies both manifests, archives the commit, unpacks it and runs all
 six scripts plus the mutant suites on the unpacked copy, with NumPy, SciPy, mpmath and
 sympy installed by `pip`.
 
 ## Byte custody
 
-Every released file is a copy of reviewed bytes, and `MANIFEST.sha256` plus
-`replay/SHA256SUMS` pin all of them except the two manifests themselves:
+`MANIFEST.sha256` pins every other tracked file in this checkout, including `replay/SHA256SUMS`.
+`replay/SHA256SUMS` separately pins the unchanged files of the replay directory:
 
 ```sh
 sha256sum -c MANIFEST.sha256

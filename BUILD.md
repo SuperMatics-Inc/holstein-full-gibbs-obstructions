@@ -1,10 +1,41 @@
 # Build and verification record
 
-Version 1.0.0, 21 November 2026. This record covers the released bytes of this repository: the
-manuscript `paper/main.pdf`, its sources and the six replay scripts. Every digest below was computed
-on the released files themselves, and `MANIFEST.sha256` plus `replay/SHA256SUMS` pin the same bytes.
+The tracked `paper/main.pdf` is the untagged readability revision. The preprint and
+supplement at their DOIs remain version 1.0.0, 21 November 2026. The release record
+below is historical; the current [`MANIFEST.sha256`](MANIFEST.sha256) pins this checkout.
 
-## Released bytes
+## Local readability revision
+
+| File | Size (bytes) | SHA-256 |
+| --- | ---: | --- |
+| `paper/main.tex` | 115434 | `e44411b06d2bc4ea77cf2b6d205adc166958875cd8e1ffb0a8d2a5c0810d75d6` |
+| `paper/refs.bib` | 7348 | `3dd938c8d0d367ba4c98da5fc78ab01f13d63c27071c966543bf604e04d84be4` |
+| `paper/main.pdf` | 366754 | `ce2829bb672cee90c9781b3104344e5618116b27b87c772c6b268b18b013d993` |
+
+32 pages. MD5: `72041db59ec9615a9f47daf079233cce`. The declared creation date is
+`D:20261120000000-00'00'`. The title is the manuscript title; the author metadata is
+`Davis Rens, SuperMatics Inc., ORCID 0000-0001-5839-5197`.
+
+From the checkout root, with Tectonic 0.17.0 and a working Fontconfig configuration:
+
+```sh
+tmp=$(mktemp -d)
+git archive --output="$tmp/source.tar" HEAD
+mkdir "$tmp/source" "$tmp/out"
+tar -xf "$tmp/source.tar" -C "$tmp/source"
+(cd "$tmp/source/paper" && SOURCE_DATE_EPOCH=1795132800 \
+  tectonic -X compile main.tex --keep-logs --outdir "$tmp/out")
+cmp "$tmp/source/paper/main.pdf" "$tmp/out/main.pdf"
+```
+
+The tracked PDF was built from the clean source commit `9786203f25091715e774965c99286217e4333a60`.
+A fresh archive of the final commit reproduced those bytes using Windows Tectonic 0.17.0.
+Both archive builds exited 0 with no overfull or underfull boxes, no undefined references
+or citations and no warnings. The two vector graphics are tracked build inputs; the figure
+generator is not required to compile the manuscript. See [the change record](CHANGES-READABLE.md)
+for figure provenance, exact statement corrections and skipped checks.
+
+## Deposited v1.0.0 bytes (historical)
 
 | File | Size (bytes) | SHA-256 |
 | --- | --- | --- |
@@ -23,7 +54,7 @@ on the released files themselves, and `MANIFEST.sha256` plus `replay/SHA256SUMS`
 The PDF has 28 pages. The MD5 of `paper/main.pdf` is `bf4fda2fa124b7581b7506a07e41e42a`. All files
 are UTF-8 or binary as appropriate and use LF line endings.
 
-## Manuscript toolchain
+## Deposited v1.0.0 toolchain (historical)
 
 - Compiler: Tectonic 0.17.0 (release asset `tectonic-0.17.0-x86_64-unknown-linux-musl.tar.gz`,
   SHA-256 `8533d07f9ccbd7a65824b9e0459041bca34af1eb33daba48f59215593753a3b7`), driving its bundled
@@ -50,7 +81,7 @@ reproduces the PDF byte for byte, digest
 reviewed build: the review's findings were applied to `paper/main.tex` before this build, and the
 released source, bibliography and PDF are the reviewed bytes unchanged.
 
-## Replay
+## Deposited v1.0.0 replay (historical)
 
 The six scripts need an interpreter of Python 3.12 or later. `replay-cdw.py` and
 `independent-cdw.py` use only the standard library; `replay-kernel.py`, `replay-vtail.py`,
@@ -86,9 +117,9 @@ section it checks.
 ## Continuous integration
 
 `.github/workflows/ci.yml` has two jobs. The `paper` job installs the pinned Tectonic release after
-checking the digest of its archive, checks the digests of the released sources and PDF, rebuilds the
+checking the digest of its archive, checks the digests of the tracked sources and PDF, rebuilds the
 manuscript with the epoch above, requires zero overfull boxes, zero underfull boxes, zero undefined
-references and no warning in the log, compares the rebuilt text with the released PDF, and checks
+references and no warning in the log, compares the rebuilt text with the tracked PDF, and checks
 the PDF metadata and the disclosure sentence against the manuscript. The `replay` job installs
 NumPy, SciPy, mpmath, sympy and uv with `pip` (uv is what the kernel script's mutant driver uses to spawn
 its ten child processes), verifies both pin files, checks that `MANIFEST.sha256`
@@ -105,11 +136,10 @@ sha256sum -c MANIFEST.sha256
 (cd replay && sha256sum -c SHA256SUMS)
 ```
 
-`MANIFEST.sha256` lists every tracked file except itself; `replay/SHA256SUMS` lists the seven other
-files of the replay directory. Both lists were compared against the released tree with Python's
-`hashlib` and report zero mismatches, and the continuous-integration job reruns `sha256sum -c` on
-both. The deposited supplement archive is `git archive` of the release tag, so its members are
-exactly the files listed by `git ls-files` at that commit.
+`MANIFEST.sha256` lists every other tracked file, including `replay/SHA256SUMS`.
+The replay manifest lists the seven other files of the replay directory. Both were verified
+against the archived final commit with Python's `hashlib`. The deposited supplement remains
+the archive of the public release tag.
 
 ## Custody notes
 
