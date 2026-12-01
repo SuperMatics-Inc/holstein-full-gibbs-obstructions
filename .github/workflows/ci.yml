@@ -35,9 +35,9 @@ jobs:
 
       - name: Check pinned manuscript and unchanged replay inputs
         run: |
-          sha256sum paper/main.tex | grep -qx 'd42ed3e70ac1784b0bf1677e4da4beef384e2c9d6b77bc4cf432ebd5c12691f4  paper/main.tex'
+          sha256sum paper/main.tex | grep -qx 'fdeec6373677c01f937607c347726396864ded864312e1905ec7fe372e8dd828  paper/main.tex'
           sha256sum paper/refs.bib | grep -qx '3dd938c8d0d367ba4c98da5fc78ab01f13d63c27071c966543bf604e04d84be4  paper/refs.bib'
-          sha256sum paper/main.pdf | grep -qx 'dcee595a101045b3dc4e829c1c69b0907284d1425f8c39ba9216199f4c6eef66  paper/main.pdf'
+          sha256sum paper/main.pdf | grep -qx 'c51b2ea8173d64ebe013dec5246ec367abd7648510eec487030cafa3c621ecac  paper/main.pdf'
           sha256sum replay/README.md | grep -qx '39f94fbca5db3cbe1a143c3f9aa2bc221055b8938be1492db8faa1c0ce7c78d2  replay/README.md'
           sha256sum replay/SHA256SUMS | grep -qx '4aff440767c456b67b8643c23e6f9e4a6c27839af1f6380931509fca3ee60a1e  replay/SHA256SUMS'
           sha256sum replay/replay-kernel.py | grep -qx '9af5e1bed2179fddd360405b75135e65e8f52c8afb6396f84f29d86dc4064254  replay/replay-kernel.py'
@@ -177,9 +177,9 @@ jobs:
       - name: Check the tracked manuscript pins
         run: |
           cp paper/main.pdf /tmp/tracked.pdf
-          sha256sum paper/main.tex | grep -qx 'd42ed3e70ac1784b0bf1677e4da4beef384e2c9d6b77bc4cf432ebd5c12691f4  paper/main.tex'
+          sha256sum paper/main.tex | grep -qx 'fdeec6373677c01f937607c347726396864ded864312e1905ec7fe372e8dd828  paper/main.tex'
           sha256sum paper/refs.bib | grep -qx '3dd938c8d0d367ba4c98da5fc78ab01f13d63c27071c966543bf604e04d84be4  paper/refs.bib'
-          sha256sum /tmp/tracked.pdf | grep -qx 'dcee595a101045b3dc4e829c1c69b0907284d1425f8c39ba9216199f4c6eef66  /tmp/tracked.pdf'
+          sha256sum /tmp/tracked.pdf | grep -qx 'c51b2ea8173d64ebe013dec5246ec367abd7648510eec487030cafa3c621ecac  /tmp/tracked.pdf'
 
       - name: Rebuild the manuscript with the pinned epoch
         working-directory: paper

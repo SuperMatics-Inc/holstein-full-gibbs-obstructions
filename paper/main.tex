@@ -61,42 +61,46 @@ SuperMatics Inc.\\
 \maketitle
 
 \begin{abstract}
-A released pairing-temperature bound for the spinful Holstein model applies
-only after a projection that excludes singly occupied sites and high phonon
-numbers. Whether it holds for the full Gibbs state is open. We identify
-obstructions to five specified proof routes, bound tunnelling in a two-site
-distortion model without the projection, and show why a free pair-transfer
-bound does not multiply along interacting histories. In a fixed temperature
-window, we prove that high-phonon configurations have at least quadratic weight
-in the hopping-to-attraction ratio under explicit small-hopping conditions.
+A released bound on polaronic pair correlations in the spinful Holstein model
+applies after a rotation and projection that excludes singly occupied sites
+and high phonon numbers. Whether the same scale controls full-Gibbs electronic
+pair correlations is open. We identify obstructions to five specified routes,
+bound dimer singlet gaps without a phonon cutoff, and show why a bound on free
+pair transfer does not multiply along interacting histories. At particle-hole
+symmetry in stated temperature and hopping windows, the bare Lang-Firsov hot
+probability has a lower bound quadratic in the hopping-to-attraction ratio.
 Neither the full-Gibbs pairing ceiling nor the corresponding charge-order floor
 is proved or disproved.
 \end{abstract}
 \section{Overview}
 \label{sec:overview}
 
-The cold projection keeps only empty and doubly occupied sites and caps their
-phonon occupation. That makes the released pairing bound possible, but a thermal
-state of the original model still visits the excluded configurations. Can pair
-correlations in that state be controlled on the same temperature scale? This
-paper identifies where specified arguments lose that scale. The failures are
-not counterexamples to the proposed ceiling.
+The released bound controls polaronic pair correlations after the first
+Schrieffer-Wolff rotation and a projection: only empty and doubly occupied
+sites are kept, with a cap on their phonon numbers. The full Gibbs trace does
+not impose those restrictions. Can electronic pair correlations in the full
+state be controlled on the same temperature scale? The estimates examined here
+neither establish nor disprove the proposed ceiling.
 
-Three findings explain why the distinction matters. The two-site problem has
-exponentially small tunnelling without a phonon cutoff, but the corresponding
-local projectors leak when a neighbouring bond is added. A bound for an isolated
-pair transfer cannot be multiplied along a history: other hops can enhance its
-weight. Finally, high phonon numbers in the unprojected model can be too common
-to remove by an exponentially small probability estimate. Figure~\ref{fig:argument-map}
-separates these findings from the two open ordering questions.
+Four results illustrate what the projection leaves out. The
+canonical two-electron dimer has exponentially small singlet gaps in the
+stated strong-coupling regime, without a phonon cutoff. A fixed-distortion,
+three-site electronic witness shows leakage from a local well projector under
+neighbouring hopping. In the legal four-hop history specified below, the
+conditional Gaussian phonon factor exceeds the free directed maximum. In the
+stated windows at particle-hole symmetry the bare Lang-Firsov hot-site
+probability is at least $(t/U)^2/4096$, which rules out a uniform exponential
+upper bound in $X$ along polynomially small hopping in those windows.
+Figure~\ref{fig:argument-map} separates these results from the open questions.
 
 Table~\ref{tab:overview} gives the conditions for each result. Here $t$ is the
-hopping, $U>0$ the on-site polaronic attraction, $\Omega>0$ the phonon frequency,
+hopping, $U>0$ the on-site polaronic attraction, $\Omega>0$ the phonon energy,
 $X=U/\Omega$, $x=t/U$, $\mu$ the chemical potential, and $\beta=1/\tau$ with
 $\tau=k_{\mathrm B}T$. The side length of a square torus is $L$, and $\ell$
 is the separation in a pair correlation. The cutoff is $M=\lfloor X/64\rfloor$.
 The hot-sector weight is the full-Gibbs probability of $N_z>M$, where $N_z$
-counts phonons at site $z$ in the occupation-shifted Lang-Firsov frame.
+counts phonons at site $z$ after the occupation-dependent Lang-Firsov shift,
+before any Schrieffer-Wolff rotation.
 
 \paragraph{Organisation.} Sections~\ref{sec:model} and~\ref{sec:routes} define
 the proposed lift and compare the five routes in Table~\ref{tab:routes}.
@@ -112,39 +116,44 @@ the operators, detailed witnesses and proofs.
 \label{fig:argument-map}
 \end{figure}
 
-The first panel compares pairing under the projection with tunnelling on
-an isolated bond. On the dimer, $r$ is half the site-distortion difference,
+The first panel separates the projected correlation bound from the dimer
+spectral bounds. On the dimer, $r$ is half the site-distortion difference,
 $H_r$ the relative-coordinate operator and $E_j$ its ordered singlet levels.
 $V_{\min}$ is the lower potential minimum, $B_{\mathrm{dimer}}=(U-t)^2/U$ the
 barrier height and $S=1$ the triplet sector. $c_{\mathrm{WKB}}(x,\lambda)$ is
-the action at energy fraction $\lambda$; $c_0(x)$ is the ground-gap exponent,
-not a hot-sector constant. $V_{\mathrm{BO}}(v)$ is the lattice potential
-with the electrons minimized at fixed distortion $v$.
+the action at energy fraction $\lambda$; $c_0(x)$ is the ground-gap exponent.
+For the wall estimates, $\psi_j$ are unit singlet eigenstates with
+$E_j\le V_{\min}+\kappa B_{\mathrm{dimer}}$. The states $|2,0\rangle$ and
+$|0,2\rangle$ put a doublon and a vacancy on opposite sites; $\chi_R$ selects
+the right side of the wall. $V_{\mathrm{BO}}(v)$ is the lattice
+potential with the electrons minimized at fixed distortion $v$.
 
 \refstepcounter{table}\label{tab:overview}
 \begin{resultspanel}{pairing and distortion}
-Cold-projected ceiling & Square torus $L\ge4$, real $\mu$, $t\ge0$, $x\le2^{-14}$, $X\ge1$. On the manifold after the first Schrieffer-Wolff rotation (even occupations, $N_z\le M$), polaronic pair magnitude at $\ell\ge1$ is at most $(\ell+1)^{-\xi_{\cold}}$, with $A(\beta)=8\beta U K_4(x)e^{-7X/8}$ and $K_4,\xi_{\cold}$ from \cite{largeu}. For $\tau>2^{26}(t^2/U)e^{-7X/8}$, $\xi_{\cold}>2$ and row sums are uniform in $L,\mu$. Thus $k_{\mathrm B}\Tcold\le2^{26}(t^2/U)e^{-7X/8}$. & input & Thm.~\ref{thm:cold}\\
+Cold-projected ceiling & Square torus $L\ge4$, real $\mu$, $t\ge0$, $x\le2^{-14}$, $X\ge1$. On the manifold after the first Schrieffer-Wolff rotation (even occupations, $N_z\le M$), the equal-time polaronic pair correlation at $\ell\ge1$ has magnitude at most $(\ell+1)^{-\xi_{\cold}(\beta)}$, with $A(\beta)=8\beta U K_4(x)e^{-7X/8}$ and $K_4,\xi_{\cold}$ from \cite{largeu}. For $\tau>2^{26}(t^2/U)e^{-7X/8}$, $\xi_{\cold}>2$ and row sums are uniform in $L,\mu$. Thus $k_{\mathrm B}\Tcold\le2^{26}(t^2/U)e^{-7X/8}$. & input & Thm.~\ref{thm:cold}\\
 Five route estimates & Exact identities, analytic scaling, finite matrices and a separate hot-bond heuristic. See Table~\ref{tab:routes}. & mixed & Sec.~\ref{sec:routes}\\
-Ground doublet & Full singlet dimer, $0<x\le1/4$, $X\ge X_0(x)$ from \eqref{eq:X0}, at most $31$. Gap at most $Ue^{-c_0(x)X}$, $c_0(x)\ge0.655326$. At fixed $x$ as $X\to\infty$, $c_{\mathrm{WKB}}(x,0)-O(X^{-1/4})$ is an upper-bound exponent, with no matching lower bound established here. & proved bound & Thm.~\ref{thm:valleyground}\\
-Sub-barrier doublets & Same operator and $x$ range, $0\le\kappa<1$, integer $k\ge0$, $E_{2k}\le V_{\min}+\kappa B_{\mathrm{dimer}}$, $k+1\le11X$, $X\ge X_0(x,\kappa)$ from \eqref{eq:general-threshold}. Gap and prefactor in \eqref{eq:valleydoublets}, \eqref{eq:valleyC}. & proved & Thm.~\ref{thm:valleydoublets}\\
-Dimer excursions & Canonical dimer, same $x$ range, $\beta>0$, $0<\kappa<1$: probability of $H_r>V_{\min}+\kappa B_{\mathrm{dimer}}$ or $S=1$ bounded by \eqref{eq:valleyexcursion}, optimized over $0<\gamma<1$. Cost $\beta(1-\gamma)\kappa B_{\mathrm{dimer}}=\Theta(\beta U)$ at fixed $x,\kappa,\gamma$. Separately, at fixed $x,\kappa$ as $X\to\infty$, normalized sub-barrier singlet overlaps are $O(e^{-c(x,\kappa)X})$ and wall commutators at most $C'_{\mathrm{com}}(x,\kappa,f)Ue^{-c(x,\kappa)X/2}$ without non-degeneracy. The fixed $C^2$ wall $f(r/\sqrt{U\Omega})$ takes values in $[0,1]$, equals $0$ up to $-1/2$ and $1$ from $1/2$ in its argument. & proved & Thm.~\ref{thm:valleyexcursion}\\
+Ground doublet & Full relative singlet operator, $0<x\le1/4$, $X\ge X_0(x)$ with $X_0(x)\le31$ from \eqref{eq:X0}. The gap $E_1-E_0$ is at most $Ue^{-c_0(x)X}$, $c_0(x)\ge0.655326$. At fixed $x$ as $X\to\infty$, $c_{\mathrm{WKB}}(x,0)-O(X^{-1/4})$ is an exponent for an upper bound only. & proved bound & Thm.~\ref{thm:valleyground}\\
+Sub-barrier doublets & Same operator and $x$ range, $0\le\kappa<1$, integer $k\ge0$, $E_{2k}\le V_{\min}+\kappa B_{\mathrm{dimer}}$, $k+1\le11X$, $X\ge X_0(x,\kappa)$ from \eqref{eq:general-threshold}. The bound on $E_{2k+1}-E_{2k}$ and its prefactor are in \eqref{eq:valleydoublets} and \eqref{eq:valleyC}. & proved & Thm.~\ref{thm:valleydoublets}\\
+Dimer excursions and wall transfer & Canonical two-electron dimer, $0<x\le1/4$, $\beta>0$, $0<\kappa<1$: probability of $H_r>V_{\min}+\kappa B_{\mathrm{dimer}}$ or $S=1$ bounded by \eqref{eq:valleyexcursion}, optimized over $0<\gamma<1$. Singlet penalty $\beta(1-\gamma)\kappa B_{\mathrm{dimer}}=\Theta(\beta U)$ at fixed $x,\kappa,\gamma$. Separately, at fixed $x,\kappa$ as $X\to\infty$, the wall-strip transfer $|\langle(1-\chi_R)\psi_m,\,|2,0\rangle\langle0,2|\,\chi_R\psi_k\rangle|$ is $O(e^{-c(x,\kappa)X})$ and $\|[H_r,\chi_R]\psi_k\|_{L^2}\le C'_{\mathrm{com}}(x,\kappa,f)Ue^{-c(x,\kappa)X/2}$, even for degenerate levels. Here $\chi_R=f(r/\sqrt{U\Omega})$ for fixed $f\in C^2(\mathbb R;[0,1])$, zero up to $-1/2$ and one from $1/2$. & proved & Thm.~\ref{thm:valleyexcursion}\\
 Barrier tensorization & Graph of maximum degree $\le2d$, real $\mu$. For $v'=v$ off $B$, with $|v'_j|=U$ and $\mu v'_j\le0$ on $B$, $V_{\mathrm{BO}}(v)-V_{\mathrm{BO}}(v')\ge\sum_{j\in B}[(U-|v_j|)^2/(2U)-4dt]$. The right side can be negative. & proved & Thm.~\ref{thm:valleytensor}\\
 \end{resultspanel}
 
-The history panel compares the free directed phonon factor $F_+(u)$ with
-the full four-hop weight $W_4$ conditioned on its neutral subblock of weight
-$W_N$. $F_-(u)$ is the free factor for opposite hops at separation $u$.
-Both enhancement margins are $\log(W_4/W_N)-\log(\max_u F_+(u))$.
-A site with occupation $n$ carries charge $q=n-1$. $T_{\mathrm{odd}}$ is
-time in odd occupations, summed over sites. $\Phi[q]$ is the single-site
-phonon action and $\Phi_\beta[q]$ the action summed over sites.
+In the history panel, $F_+(u)$ and $F_-(u)$ are free Gaussian phonon factors
+for two hops a time $u$ apart, in the same or opposite directions. $W_4$ is
+the normalized free oscillator trace over both bond endpoints for all four hops;
+$W_N$ is that trace for the neutral last two. Neither includes the fermion sign,
+hopping factors, ordered time integrals, atomic costs or Gibbs normalization.
+Both enhancement margins are $\log(W_4/W_N)-\log(\max_{0\le u\le\beta} F_+(u))$.
+At site $z$, $q_z=n_z-1$ is its charge, $T_{\mathrm{odd},z}=|\{u:q_z(u)=0\}|$
+is its odd-site duration and $\Phi_\beta[q_z]$ is its influence action
+\eqref{eq:Phi}. The actions sum explicitly over sites in a history.
 
 \begin{resultspanel}{free transfer and interacting histories}
-Directed kernel & $t,U,\Omega>0$, $\beta>0$; integrated free trace for two hops in the same direction, not an interacting activity. Upper bound $(2t^2/U)(1-e^{-\beta U})e^{-X\coth(\beta\Omega/4)}$. & proved & Thm.~\ref{thm:dir}\\
+Directed kernel & $t,U,\Omega>0$, $\beta>0$; $2t^2\int_0^\beta e^{-Uu}F_+(u)\,du$ uses the free trace for two same-direction hops and the atomic penalty. It is at most $(2t^2/U)(1-e^{-\beta U})e^{-X\coth(\beta\Omega/4)}$, not a bound on an interacting activity. & proved & Thm.~\ref{thm:dir}\\
 Finite enhancement & $U=40$, $\Omega=1$, $\beta=1$, $\epsilon=1/160$; charges $(+1,+1,-1,+1)$ at $(\epsilon,2\epsilon,3\epsilon,\beta/2)$ in physical time. $W_N=F_-(\beta/2-3\epsilon)$. Occupations $(0,2),(1,1),(2,0),(1,1),(2,0)$ end with a transferred pair. Margin in $[9.295999605219290,9.295999605219293]$. & enclosed & Prop.~\ref{prop:witness}\\
 Persistent enhancement & $\beta\Omega=1$, $X\ge20$, $h=1/(4X)$; same charges and occupations at dimensionless times $(h,2h,3h,1/2)$, with $D(v)=\cosh(1/2-v)/\sinh(1/2)$ and $W_N=F_-((1/2-3h)/\Omega)$. Margin $\ge X/5-13/4\ge3/4$. & proved & Thm.~\ref{thm:family}\\
-Short return loop & Charges $(+1,+1,-1,-1)$ on one bond at $(0,\epsilon,3\epsilon,4\epsilon)$, $\epsilon=1/(4U)$, $\beta>4\epsilon$. Occupations $(0,2),(1,1),(2,0),(1,1),(0,2)$. $\Phi_\beta\le5/2$, $UT_{\mathrm{odd}}/2=1/2$; total at most $3$, also as $\Omega/U\to0$ at $\beta\Omega=1$. & proved & Prop.~\ref{prop:loop}\\
-Facing plateaus & Two intervals of length at least $L_0$, charges in $\{-1,0\}$ and $\{0,1\}$ respectively, and odd-only gap of length $\delta$ with $q=0$. All fit without overlap on the time circle. Local cost $UT_{\mathrm{odd}}/2+\Phi[q]\ge3U\min(L_0,1/\Omega)/22$. Additivity along a skeleton is unproved. & proved locally & Thm.~\ref{thm:plateau}\\
+Short return loop & Charges $(+1,+1,-1,-1)$ on one bond $\{z,w\}$ at $(0,\epsilon,3\epsilon,4\epsilon)$, $\epsilon=1/(4U)$, $\beta>4\epsilon$. Occupations $(0,2),(1,1),(2,0),(1,1),(0,2)$. $\Phi_\beta[q_z]+\Phi_\beta[q_w]\le5/2$ and $U(T_{\mathrm{odd},z}+T_{\mathrm{odd},w})/2=1/2$; total at most $3$, also as $\Omega/U\to0$ at $\beta\Omega=1$. & proved & Prop.~\ref{prop:loop}\\
+Facing plateaus & At one site, two intervals of length at least $L_0$, with charges in $\{-1,0\}$ on the left and $\{0,1\}$ on the right, separated by an odd-only gap of length $\delta$ with $q=0$. All fit without overlap on the time circle. With $T_{\mathrm{odd}}=|\{u:q(u)=0\}|$, the cost is $UT_{\mathrm{odd}}/2+\Phi_\beta[q]\ge3U\min(L_0,1/\Omega)/22$. Additivity along a skeleton is unproved. & proved locally & Thm.~\ref{thm:plateau}\\
 \end{resultspanel}
 
 The hot-sector bounds concern the Gibbs probability at one site, not its
@@ -155,15 +164,17 @@ is the hopping on bonds incident to site $z$.
 
 \begin{resultspanel}{hot-sector probability}
 Hot-sector lower bound & Particle-hole symmetry, bare Lang-Firsov frame, $0<a<b<\infty$, $a\le\beta\Omega\le b$, $0<\Omega<c_0U$, $0<t<c_1\Omega^3/U^2$. Dimer: $c_0=\min\{1/64,a/(64+16\ln2)\}$, $c_1=\min\{1,1/b\}$. Torus ($d\ge1$, $L\ge3$, $q=2d$, each edge counted once) or vertex-transitive finite simple graph of degree $q\ge1$: $c_0=\min\{1/64,a/(64+16\ln(q+1))\}$, $c_1=\min\{1/(2^{20}q^3),1/(bq)\}$, independent of $L$. Weight at each site at least $(t/U)^2/4096$. & proved & Thms.~\ref{thm:vtailD}, \ref{thm:vtailT}\\
-Dimer expansion & Same bare-frame dimer, $0<a<b<\infty$, $a\le\beta\Omega\le b$, $0<\Omega<c_0^{\mathrm{Du}}U$, $0<t<c_1^{\mathrm{Du}}\Omega^3/U^2$. With $h=(1-e^{-a})^2$, $c_0^{\mathrm{Du}}=\min\{1/64,a/16\}$, $c_1^{\mathrm{Du}}=\min\{1/b,h/(2^{15}b^3)\}$, $c_2^{\mathrm{Du}}=h/1024$. Remainder at most $\frac43Z_0(\beta t)^3e^{2\beta t}$; hot weight at least $c_2^{\mathrm{Du}}(t/U)^2$. The normalized first-order channel tends to $1/4$ at large $X$ in both frames, not a rotated Gibbs lower bound. & proved & App.~\ref{app:hot}\\
+Dimer expansion & Same particle-hole-symmetric dimer, $0<a<b<\infty$, $a\le\beta\Omega\le b$, $0<\Omega<c_0^{\mathrm{Du}}U$, $0<t<c_1^{\mathrm{Du}}\Omega^3/U^2$. With $h=(1-e^{-a})^2$, $c_0^{\mathrm{Du}}=\min\{1/64,a/16\}$, $c_1^{\mathrm{Du}}=\min\{1/b,h/(2^{15}b^3)\}$, $c_2^{\mathrm{Du}}=h/1024$. The absolute remainder in the hot trace numerator is at most $\frac43Z_0(\beta t)^3e^{2\beta t}$; the bare-frame Gibbs probability is at least $c_2^{\mathrm{Du}}(t/U)^2$. The specified first-order channel coefficient tends to $1/4$ in both frames; this is not a rotated Gibbs bound. & proved & App.~\ref{app:hot}\\
 Single-site upper bound & Bare Lang-Firsov frame, any finite graph, site degree $d$, $\beta>0$, $t\ge0$, integer $M\ge0$, real $\mu$. Hot weight at most $\min\{1,(2\|V_z\|+\tau\log2)/(\Omega(M+1))\}$, hence at most $\min\{1,(4dt+\tau\log2)/(\Omega(M+1))\}$. & proved & Lem.~\ref{lem:relent}\\
 \end{resultspanel}
 
-In the charge-order panel $\omega=\hbar\Omega$ is the phonon energy, $J_z$
-and $J_{xy}$ the longitudinal and transverse pseudospin couplings, and
+In the charge-order panel $\omega$ is the phonon energy, denoted $\Omega$ above.
+Appendix~\ref{app:cdw-details} writes $\omega$ as $\hbar$ times the oscillator
+frequency. $J_z$ and $J_{xy}$ are longitudinal and transverse pseudospin couplings, and
 $\Delta=J_z-J_{xy}$. $P$ projects onto cold vacua; $E_{\ge3}$ collects terms
-from at least three hops, with $\|\cdot\|_2$ weighting each support $B$ by
-$2^{|B|}$. On interval $\ell_i$, $A_i=E_i e^{-\ell_i H_0}$, where $E_i$ is
+from at least three hops in the full-Fock rotation, with $\|\cdot\|_2$ the
+supremum over sites of the sum of interaction norms on supports $B$ containing
+that site, weighted by $2^{|B|}$. On interval $\ell_i$, $A_i=E_i e^{-\ell_i H_0}$, where $E_i$ is
 the product of the site projectors with labels $a_{i,z}$: empty or doubly
 occupied vacuum separately, or their complement ($h$). $B_i$ are bounded
 insertions. $M_L$ is staggered density per site; $m_*$ is a proposed positive
@@ -172,11 +183,11 @@ is the true Gibbs state, $\eta$ the transfer cost, $K$ an offset and $c>0$
 a bounded-overlap constant.
 
 \begin{resultspanel}{local charge-order inputs and open bounds}
-Full-Gibbs ceiling & Proposed $k_{\mathrm B}\Tpair\le C(t^2/U)e^{-7X/8}$ on square tori at fixed $t,U$, $C$ numerical, uniformly in $\Omega,\mu$ with the volume-uniform clustering of Definition~\ref{def:tpair}. & open & Sec.~\ref{sec:model}\\
+Full-Gibbs ceiling & Proposed bound $\tau_{\mathrm{pair}}(\Omega)\le C(t^2/U)e^{-7X/8}$ at fixed $t,U$ for all $\Omega>0$ with numerical $C$. Above this threshold, exponential clustering and uniform row summability of the electronic pair correlation would hold on square tori for $L\ge4$ and real $\mu$, with constants allowed to depend on $\Omega$. & open & Sec.~\ref{sec:model}\\
 Local charge-order inputs & Half filling, hypercubic tori, $d\ge2$, $U/8\le\omega\le U/4$, $0<t/U\le1/(65536d^2)$. $J_{xy}/J_z<6/103<1/16$, $\Delta>(194/103)t^2/U$, and $\|PE_{\ge3}P\|_2<\Delta/2048$ on a bipartite lattice (even torus). & proved & App.~\ref{app:cdw-details}\\
-Fixed-history trace & Resolved labels, $\ell_i>0$, $\sum_i\ell_i=\beta$, bounded $B_i$, $D=\min(U/2,\omega)$, $\beta D\ge4$. $|\Tr(A_1B_1\cdots A_kB_k)|\le(\prod_i\|B_i\|)\exp[-(D/2)\sum_i\ell_i\,\#\{z:a_{i,z}=h\}]$; canonical projection preserves the bound. & proved & App.~\ref{app:cdw-details}\\
+Fixed-history trace & For one unnormalized trace with resolved labels, $\ell_i>0$, $\sum_i\ell_i=\beta$, bounded $B_i$, $D=\min(U/2,\omega)$, $\beta D\ge4$: $|\Tr(A_1B_1\cdots A_kB_k)|\le(\prod_i\|B_i\|)\exp[-(D/2)\sum_i\ell_i\,\#\{z:a_{i,z}=h\}]$. Canonical projection preserves the bound. & proved & App.~\ref{app:cdw-details}\\
 Charge order & Canonical half filling, pure spinful dispersionless model on even tori, $d\ge2$. Proposed $\langle M_L^2\rangle_{\beta,L}\ge m_*^2$ with $m_*>0$ uniformly in even $L$ in a positive-temperature window. & open & Sec.~\ref{sec:cdw}\\
-Charged skeleton & $N$ transfers on distinct oriented bonds in a fixed space-time cylinder, minimum dwell $L_0>0$, spatial separation monotone in $N$, nonzero intermediate charge throughout each dwell. Proposed bound on the absolute signed neutral sum: $e^{-\eta N+K}$ times the $\varrho$-weight of $S$, with true partition-function normalization, $\eta\ge c(3/22)U\min(L_0,1/\Omega)$, uniformly in volume and $0<\beta\Omega\le b$. Separate volume-uniform Duhamel remainder for short nonpersistent histories. Neither implication between this bound and the lifted ceiling is proved. & open & Sec.~\ref{sec:openproblem}\\
+Charged skeleton & $N$ pair transfers on distinct oriented bonds in a fixed space-time cylinder, successive events at least $L_0>0$ apart in imaginary time, spatial separation monotone in $N$, and nonzero intermediate charge throughout each dwell. Proposed bound on the absolute value of the signed sum over neutral decorations: $e^{-\eta N+K}$ times the $\varrho$-weight of $S$, with true partition-function normalization, $\eta\ge c(3/22)U\min(L_0,1/\Omega)$ and constants uniform in volume and $0<\beta\Omega\le b$. Separate volume-uniform Duhamel remainder for short nonpersistent histories. Neither implication with the lifted ceiling is proved. & open & Sec.~\ref{sec:openproblem}\\
 \end{resultspanel}
 
 
@@ -200,22 +211,20 @@ companion \cite{largeu} proves the following. Let
 $M=\lfloor X/64\rfloor$. On the cold manifold that keeps every site doubly
 occupied or empty and every site phonon number at most $M$, after a
 first-order Schrieffer-Wolff rotation, the equal-time polaronic pair correlations
-decay algebraically with an exponent that is positive, and above all temperatures
-$\tau$ with
+decay algebraically with a positive exponent, and are uniformly summable at
+thermal energies
 \begin{equation}
-\tau>2^{26}\,\frac{t^{2}}{U}\,e^{-\frac{7}{8}X},
+\tau>2^{26}\,\frac{t^{2}}{U}\,e^{-\frac{7}{8}X}.
 \label{eq:coldceiling}
 \end{equation}
-uniformly summable. In the notation recalled in Section~\ref{sec:model} this
+In the notation of Section~\ref{sec:model} this
 reads $k_{\mathrm{B}}\Tcold\le 2^{26}(t^{2}/U)e^{-7U/(8\Omega)}$.
 
-That bound is a bound on a projected quantity. The physically natural companion
-statement, the same inequality for the pair-decay temperature $\Tpair$ of the
-Gibbs state of the unprojected Hamiltonian, would be a genuine ceiling: at strong
-coupling, that is $\Omega$ small compared with $U$ at fixed $t$ and $U$, it
-narrows to zero as $\Omega\downarrow0$. Whether it holds is open. It is not
-implied by \eqref{eq:coldceiling}, and the projected exponent is not a bound on
-the discarded sector.
+The proposed lift asks for a bound of the same scale on the thermal-energy
+threshold for pair decay in the full Gibbs state at a fixed phonon frequency.
+At fixed $t,U$, the proposed upper bound tends to zero as $\Omega\downarrow0$.
+It does not follow from \eqref{eq:coldceiling}: the projected exponent does not
+bound the discarded sector.
 
 Two obstructions were already isolated in \cite{largeu} itself. The first is
 thermal and is geometric in the volume: the Gibbs weight of the cold manifold of
@@ -241,27 +250,29 @@ $\langle\cdot\rangle_{\cold}$ uses the effective Hamiltonian obtained by the
 Lang-Firsov displacement, the first Schrieffer-Wolff rotation, and the cold
 projection. Appendix~\ref{app:model} gives these operators explicitly.
 
-\subsection{The two temperatures}
+\subsection{Pair-clustering thresholds}
 
 The model quantity that every result in this series concerns is a clustering
 threshold for one two-point function, not a transition temperature.
 
 \begin{definition}[clustering temperatures; \cite{largeu}]
 \label{def:tpair}
-Let $\Tpair$ be the infimum of the temperatures $\tau$ with the following
-property: for every $\tau'>\tau$, every $L\ge4$, every real $\mu$ and every
-$\Omega>0$ there are constants $A_{0}>0$ and $\xi>0$, independent of $L$, $\mu$
-and $\Omega$, such that
+At fixed $U>0$ and $t\ge0$, let $k_{\mathrm B}\Tpair$ be the infimum of the
+nonnegative thermal energies $\tau$ with the following property: for every
+$\tau'>\tau$ there are constants $A_{0}>0$ and $\xi>0$, independent of $L$, $\mu$
+and $\Omega$, such that for every $L\ge4$, real $\mu$ and $\Omega>0$,
 $|\langle\Dop_{x}^{\dagger}\Dop_{y}\rangle|\le A_{0}e^{-d(x,y)/\xi}$ for all
 distinct $x,y\in\Lambda$ and
 $\sup_{L\ge4}\max_{x}\sum_{y}|\langle\Dop_{x}^{\dagger}\Dop_{y}\rangle|<\infty$,
-the expectation being that of $H_{\Lambda}$. For fixed $U>0$, $t\ge0$ and
-$\Omega>0$ with $X=U/\Omega\ge1$, let $\Tcold$ be the infimum of the temperatures
-$\tau$ such that for every $\tau'>\tau$ there are constants $A_{0}>0$ and
-$\xi>2$, independent of $L\ge4$ and $\mu\in\R$, with
+the expectation being that of $H_{\Lambda}$ at thermal energy $\tau'$. For fixed
+$U>0$, $t\ge0$ and $\Omega>0$ with $X=U/\Omega\ge1$, let $k_{\mathrm B}\Tcold$
+be the infimum of the nonnegative thermal energies $\tau$ such that for every
+$\tau'>\tau$ there are constants $A_{0}>0$ and $\xi>2$, independent of $L\ge4$
+and $\mu\in\R$, with
 $|\langle\Dop_{x}^{\dagger}\Dop_{y}\rangle_{\cold}|\le A_{0}(d(x,y)+1)^{-\xi}$
 for all distinct $x,y$ and
-$\sup_{L\ge4}\max_{x}\sum_{y}|\langle\Dop_{x}^{\dagger}\Dop_{y}\rangle_{\cold}|<\infty$.
+$\sup_{L\ge4}\max_{x}\sum_{y}|\langle\Dop_{x}^{\dagger}\Dop_{y}\rangle_{\cold}|<\infty$,
+where the cold expectations are taken at thermal energy $\tau'$.
 \end{definition}
 
 Both quantities are upper thresholds for uniform row summability of a single
@@ -285,17 +296,21 @@ $\xi_{\cold}(\beta)>2$ and the row sums are bounded uniformly in $L$ and $\mu$.
 Consequently $k_{\mathrm{B}}\Tcold\le2^{26}(t^{2}/U)e^{-7U/(8\Omega)}$.
 \end{theorem}
 
-The lifted statement, which is open, is the same inequality for $\Tpair$ with no
-projection. Writing it out:
+At fixed $t,U$ and a given $\Omega>0$, write $\tau_{\mathrm{pair}}(\Omega)$ for
+the infimum of the nonnegative thermal energies $\tau$ with the full-Gibbs
+clustering property above at that frequency. For each $\tau'>\tau$, the same
+two estimates must hold on every square torus with $L\ge4$ and for all real $\mu$.
+The constants $A_0,\xi$ may depend on $t,U,\tau'$ and $\Omega$, but not on $L$
+or $\mu$. The proposed lift is
 \begin{equation}
-\text{open:}\qquad k_{\mathrm{B}}\Tpair\ \le\ C\,\frac{t^{2}}{U}\,
-e^{-\frac78 X}\quad\text{at fixed }t,U,\ \text{uniformly in }\Omega
-\text{ and }\mu,
+\text{open:}\qquad \tau_{\mathrm{pair}}(\Omega)\le C\,\frac{t^2}{U}\,e^{-7X/8}
+\quad\text{for every }\Omega>0\text{ at fixed }t,U,
 \label{eq:lift}
 \end{equation}
-with $C$ a numerical constant, or the corresponding statement that
-$\Tpair/\Omega\to\infty$ is impossible at strong coupling. Nothing in this note
-decides between them.
+with one numerical $C$. It would imply $\tau_{\mathrm{pair}}(\Omega)/\Omega\to0$
+as $\Omega\downarrow0$. Putting the frequency-uniform $k_{\mathrm B}\Tpair$ on
+the left instead would force that threshold to be zero, since it has no $\Omega$
+argument. Neither conclusion is proved here.
 
 \subsection{Three different things that can go wrong}
 
@@ -365,7 +380,7 @@ $\langle e^{sN_z}\rangle\le K(s)$ & Analytic site cloud: weight $\Theta(x^2)$ at
 $N_z\sim X$. Exact resonance: $U+\Omega(m-n)=0$. Truncated dimer, one-sided
 rotation: $\langle e^{n_{\rm rel}/4}\rangle\approx1.69\times10^{14}$ at $X=128$,
 $M=2$, $x=1/128$, $\beta\Omega=1$, with the relative phonon-number peak resolved. \\
-(b) Gaussian domination & Discard influence using $0\le e^{-\Phi_\beta}\le1$ &
+(b) Gaussian domination & Discard the history factor $\exp[-\sum_z\Phi_\beta[q_z]]\le1$ &
 Loses all $\Omega$ dependence. Exact Hubbard dimer gap
 $(\sqrt{U^2+16t^2}-U)/2\approx5.612$ at $U=40$, $t=8$; the Holstein gap at
 $X=40$ is below double precision. \\
@@ -412,11 +427,8 @@ expansion. A sixth route abandons that frame. It treats the static distortion as
 the coordinate, in which the two configurations of a bond are two wells of a
 Born-Oppenheimer surface separated by an explicit barrier, and the tunnelling
 amplitude between them is exponentially small in $U/\Omega$ already at the level
-of the two-site operator. On the dimer the projection can then be dropped without
-compensation. This section records what that route proves and where it stops. It
-is the only route in this note that produces a bound of the released form without
-the cold manifold, and it is included for that reason. Its stopping point turns
-out to be a locality statement of the same shape as Section~\ref{sec:openproblem}.
+of the two-site operator. This spectral bound does not supply a lattice
+pair-clustering estimate.
 
 The two configurations of a pair give two wells in the relative distortion.
 Matrix Agmon estimates, a constant-spinor trial state and parity bracketing bound
@@ -429,10 +441,11 @@ the numerator bound and partition-function lower bound.
 The lattice barrier is a statement about the potential, not a bound on the
 weight of coupled crossings. The lattice thermal energy is extensive and a
 neighbouring hop leaks out of a local well projector. For example, the
-three-site fixed-distortion witness in \eqref{eq:leak} gives leakage about
-$0.141$ at $U=20$, $t=2$, of order $t^2/U$ rather than exponentially small in
-$X$. It is an electronic calculation, not a phonon simulation. It leaves open
-how to sum interacting crossings in the full lattice Gibbs state.
+three-site electronic witness in \eqref{eq:leak}, with two electrons in a singlet
+at distortion $(-U,+U,+U)$, gives leakage about $0.141$ at $U=20$, $t=2$, close
+to $\sqrt{2}\,t^2/(2U)$ at those parameters.
+It is an electronic calculation, not a phonon simulation or a lattice Gibbs
+bound. It leaves open how to sum interacting crossings in the full lattice Gibbs state.
 
 
 
@@ -444,7 +457,7 @@ be the free-oscillator weight for those hops separated by imaginary time $u$.
 The oscillators can be traced out exactly. In the resulting expression, the
 largest $F_+(u)$ occurs at the midpoint of the thermal time circle. Integrating
 that maximum with the atomic weight gives the following bound; the trace and
-proof are in Appendices~\ref{app:kernel} and \ref{app:proofs}.
+proof are in Appendix~\ref{app:kernel} and Appendix~\ref{app:proofs}.
 
 
 \begin{theorem}[directed kernel bound]
@@ -469,15 +482,14 @@ right side of \eqref{eq:dir2} after division by $2t^2/U$.
 \label{fig:directed-kernel}
 \end{figure}
 
-The free bound does not control a pair transfer surrounded by other hops. The
-exact history weight has cross terms whose sign can favour the transfer. At
-$\beta\Omega=1$ and $X\ge20$, one legal four-hop history exceeds the free
-directed maximum by a log margin of at least $3/4$ after division by its neutral
-excursion weight (Theorem~\ref{thm:family}). A short closed return costs at most
-$3$ in action for the specific times of Proposition~\ref{prop:loop}. A local
-bound does survive when two long intervals with opposite charge face one another
-(Theorem~\ref{thm:plateau}); whether a long pair history contains enough such
-intervals, with costs that can be assigned to distinct transfers, is open.
+The Gaussian trace does not factorize over disjoint time segments. At
+$\beta\Omega=1$ and $X\ge20$, the ratio of the four-hop phonon factor to its
+neutral subblock factor exceeds the free directed maximum by a log margin of
+at least $3/4$ (Theorem~\ref{thm:family}). The specified closed return has a
+combined phonon and odd-site atomic cost at most $3$ (Proposition~\ref{prop:loop}).
+A single-site cost survives when the two sign-restricted plateaus face one
+another (Theorem~\ref{thm:plateau}). Whether long pair histories provide enough
+such intervals, with costs assignable to distinct transfers, is open.
 Appendix~\ref{app:kernel} gives the histories and their limitations.
 
 
@@ -508,8 +520,8 @@ this problem. In a \emph{witness} route one hopes to compare the Gibbs state wit
 its cold-projected image, which requires the complement to carry exponentially
 small weight. In an \emph{activity} route one hopes that the hot sector behaves
 like a rare defect in a polymer expansion, which requires its activity to be
-exponentially small in $X$. The lower bound below rules out exponential
-smallness of the total hot weight throughout its window.
+exponentially small in $X$. The lower bound below rules out a uniform exponential
+upper bound on the total hot weight along polynomially small hopping in its window.
 
 \subsection{Two theorems, and the local commutator proof}
 
@@ -576,10 +588,10 @@ is described next.
 
 \subsection{The open ordering statement}
 
-The related charge-order question asks for a positive two-point staggered-density
-floor in the canonically half-filled spinful dispersionless Holstein model on even
-tori in dimensions $d\ge2$, over a positive-temperature window. This remains
-open. The strong-coupling pair-hole limit is an easy-axis XXZ model, but its
+The charge-order question asks for a uniformly positive second moment of the
+staggered density per site in the canonically half-filled spinful dispersionless
+Holstein model on even tori in dimensions $d\ge2$, over a positive-temperature
+window. This remains open. The strong-coupling pair-hole limit is an easy-axis XXZ model, but its
 effective Hamiltonian and local trace bounds do not by themselves establish
 ordering in the full Gibbs state. Appendix~\ref{app:cdw-details} records the
 known coefficients, the full-Fock estimates, and the normalized contour bound
@@ -609,15 +621,13 @@ for a legal history, not a bound after summing histories. Likewise the hot
 weight cannot be exponentially small throughout the stated window, but its
 influence on long-distance correlations might be small.
 
-What survives is localized. The facing-plateau lemma of
-Section~\ref{sec:kernel} supplies an explicit local cost of $3UW/22$ on each
-facing plateau, with $W=\min(L_{0},1/\Omega)$ and $L_{0}$ the plateau length;
-the Duhamel remainder of
-Section~\ref{sec:vtail} supplies a convergent bound on short virtual histories;
-and the directed kernel supplies the correct exponential scale
-$e^{-X\coth(\beta\Omega/4)}$ for a free directed block. The missing object has to
-combine these three into one statement about histories, and its precise form is
-the following.
+What survives is localized. The facing-plateau lemma in
+Appendix~\ref{app:kernel} supplies a single-site cost of $3UW/22$ with
+$W=\min(L_{0},1/\Omega)$ and $L_{0}$ the minimum plateau length.
+Appendix~\ref{app:hot} bounds the higher-order Duhamel remainder in a dimer
+hot-sector numerator. The directed kernel has an upper bound proportional
+to $e^{-X\coth(\beta\Omega/4)}$ for a free directed block. None of these estimates
+bounds the normalized sum over interacting histories posed below.
 
 \subsection{The lemma}
 
@@ -629,6 +639,9 @@ monotone in $N$. Call the skeleton
 \emph{persistent} if in addition every pair of consecutive events is connected by
 a charged segment, that is, by a history whose charge on the intermediate region
 is nonzero for the whole dwell interval.
+In the following formulation, $\Phi_\beta[q]$ in the screened weight is
+shorthand for $\sum_z\Phi_\beta[q_z]$; each summand is the single-site action
+of \eqref{eq:Phi}.
 
 \begin{quote}\itshape
 Charged-skeleton influence bound. There are constants $\eta>0$ and $K<\infty$,
@@ -647,11 +660,10 @@ over short nonpersistent histories is bounded by a remainder of Duhamel type tha
 is uniform in volume.
 \end{quote}
 
-Four features are essential and none can be dropped. The sum is over signed
-neutral histories and is normalized by $\varrho$, not by a product of free traces:
-Section~\ref{sec:kernel} shows that the product of free directed weights is not an
-upper bound for a legal history, so a normalized signed sum is the weakest object
-that can still be true. The bound is on an \emph{influence}, not on a weight:
+The proposed sum is over signed neutral histories and is normalized by $\varrho$,
+not by a product of free traces: Section~\ref{sec:kernel} shows that the product
+of free directed weights is not an upper bound even for a single legal history.
+The proposed estimate is on an \emph{influence}, not on the hot weight:
 Section~\ref{sec:vtail} shows the weight is algebraically large. The cost is
 allocated along the skeleton with bounded overlap, because the plateau gain is
 local and does not add by itself. And the remainder is uniform in volume, which is
@@ -1233,7 +1245,7 @@ splitting bound without the cold projection, and the lattice barrier cannot be
 lowered collectively. The obstruction appears one step later and consists of three
 interlocking facts.
 
-First, the thermal energy is extensive. At temperature $T\ge A\Omega$ one has
+First, the thermal energy is extensive. At thermal energy $\tau\ge A\Omega$ one has
 $\langle H_{\Lambda}-E_{0}\rangle_{\beta}=\Theta(|\Lambda|A\Omega)$, which exceeds
 $B_{\mathrm{dimer}}$ by a factor of order $|\Lambda|$; a global spectral
 projection $\mathbf{1}_{\{H_{\Lambda}\le E_{0}+\kappa B\}}$ therefore carries
@@ -1242,7 +1254,7 @@ which uses exactly such a projection on $H_{r}$, has no lattice analogue.
 
 Second, the local valley projectors do not commute with the boundary hopping. The
 singlet weight $|1,1\rangle$ is $\Theta(t/U)$ at every distortion, and the local
-phonon number is $\Theta(T/\Omega)=\Theta(A)$ in the target strip, so a local
+phonon number is $\Theta(\tau/\Omega)=\Theta(A)$ in the target strip, so a local
 projection onto the lower sheet leaks at first order in $t^{2}/U$ and not at
 $e^{-cX}$. A finite witness makes this concrete: on the three-site $N=2$, $S=0$
 electronic Hamiltonian at frozen distortion $v=(-U,+U,+U)$ with $U=20$, $t=2$, the
@@ -1297,7 +1309,7 @@ D_{\beta}(u)=\frac{\cosh\bigl(\Omega(\beta/2-u)\bigr)}{\sinh(\beta\Omega/2)},
 so that $\int_{0}^{\beta}K_{\beta}^{\mathrm{cov}}(u)\,du=U$. Integrating the
 driven oscillator gives
 $Z_{\mathrm{ph}}\exp\bigl[\tfrac12\iint q_{z}K_{\beta}^{\mathrm{cov}}q_{z}\bigr]$,
-and separating the Lang-Firsov atomic attraction gives the influence action
+and separating the Lang-Firsov atomic attraction gives the single-site influence action
 \begin{equation}
 \Phi_{\beta}[q]=\frac U2\int_0^{\beta}q(u)^{2}du-\frac12\iint q K_{\beta}^{\mathrm{cov}}q
 =\frac14\iint\bigl(q(u)-q(v)\bigr)^{2}K_{\beta}^{\mathrm{cov}}(u-v)\,du\,dv\ \ge0 .
@@ -1319,8 +1331,7 @@ ends $u=0,\beta$, the difference $D_{\beta}(0)-D_{\beta}(u)$ is small near the
 ends and largest at the antipode, which is the mechanism behind the coth in
 \eqref{eq:dir2} below.
 
-Two conventions matter and both are easy to get wrong. First, the physical pair
-field in the transformed frame carries its own displacements,
+The physical pair field in the transformed frame carries its own displacements,
 \begin{equation}
 U_{\LF}\Dop_{x}^{\dagger}\Dop_{y}U_{\LF}^{\dagger}
 =\Dop_{x}^{\dagger}\Dop_{y}D_{x}(-2\alpha)D_{y}(2\alpha),
@@ -1329,10 +1340,10 @@ U_{\LF}\Dop_{x}^{\dagger}\Dop_{y}U_{\LF}^{\dagger}
 so that an equal-time pair correlation is not a trace over the undisplaced
 Fock vacuum; dropping \eqref{eq:pairdisp} computes a different correlation. The
 sign of both displacements may be reversed together without changing a Gaussian
-trace, but not independently of the electron operator. Second, the atomic factor
-and the influence action must both be kept: relative to the pair and empty
-baselines, $\tfrac U2\int q^{2}=\tfrac U2\beta-\tfrac U2T_{\mathrm{odd}}$, and
-neither the odd-site penalty nor $\Phi_{\beta}$ may be dropped.
+trace, but not independently of the electron operator. The atomic factor and
+the influence action must both be kept. At site $z$, relative to empty and
+doubly occupied baselines, $\tfrac U2\int q_z^{2}=\tfrac U2\beta-\tfrac U2T_{\mathrm{odd},z}$
+with $T_{\mathrm{odd},z}=|\{u:q_z(u)=0\}|$. Both costs sum over sites.
 
 \subsection{The free directed kernel}
 
@@ -1373,7 +1384,7 @@ electron history by the product of the weights of its charged transfers, in othe
 words to assume that the Gaussian factor factorizes over disjoint time segments.
 Precisely, for a chronological sequence of real bond charges $k_{j}$ at times
 $u_{j}$, whether or not $\sum k_{j}=0$, the free oscillator trace over the two
-endpoints is
+endpoints, normalized by their free partition function, is
 \begin{equation}
 W(k,u)=\exp\Bigl[-\alpha^{2}\sum_{j,k}k_{j}k_{k}D_{\beta}(u_{j}-u_{k})\Bigr],
 \label{eq:W}
@@ -1418,12 +1429,11 @@ the conditional local bound and not to a normalized integrated ceiling.
 
 
 
-The four-hop pair-return result and its full conditions are stated and proved in Appendix~\ref{app:proofs} (Proposition~\ref{prop:loop}).
-Both directed free weights in this history are exponentially small in $X$, while
-the closed loop's weight is at least $e^{-3}$. A short virtual loop does not by
-itself force pair ordering, but it does mean that any estimate whose activities
-are the charged weights of Section~\ref{sec:kernel} undercounts the true weight of
-the history that carries a pair by an $O(1)$ factor at every return.
+Proposition~\ref{prop:loop} gives the conditions for the four-hop return. The
+two free directed factors are exponentially small in $X$. Yet the combined
+Gaussian and odd-site atomic factor for the closed loop is at least $e^{-3}$.
+This factor excludes the hopping powers, time integrals and fermion sign;
+it is not a lower bound on a normalized Gibbs activity.
 
 \subsection{The endpoint insertion has the same short-time behaviour}
 
@@ -1443,6 +1453,8 @@ between convergence and divergence.
 One local positive statement does survive on the interacting side. It applies to
 a restricted geometry, which is part of its hypotheses and not a consequence of
 the model.
+In the plateau statement and its proof, $\Phi[q]$ denotes the single-site
+action $\Phi_\beta[q]$ of \eqref{eq:Phi}.
 
 \begin{theorem}[facing plateaus]
 \label{thm:plateau}
@@ -1478,8 +1490,8 @@ traces. Section~\ref{sec:openproblem} states that target precisely.
 
 \section{Hot-sector proof and virtual channels}\label{app:hot}
 
-The proof is a local commutator computation, and its structure is worth recording
-because it shows exactly where the phonon tail is created.
+The local commutator proof separates the virtual hot block from the terms
+that control its Gibbs weight.
 
 \emph{Step 1: cold displacement decay.} For the one-mode cold projector
 $Q=\mathbf{1}_{\{N\le M\}}$ and $\gamma=\alpha$ or $2\alpha$, two Cauchy contours
@@ -1551,9 +1563,23 @@ $E+E_{\mathrm{eq}}=(\mathbf{1}-o_z)(\mathbf{1}-o_w)\ge\mathbf{1}-o_z-o_w$,
 \langle P\rangle\ge\tfrac12-r-\sqrt{q\beta t/2}-2p .
 \label{eq:Pbound}
 \end{equation}
-Inserting \eqref{eq:rbound} and \eqref{eq:Pbound} into \eqref{eq:main} and using
-$X>64+16\ln(q+1)$ closes the constants. The two logically separate cases
-$p\ge1/16$ and $p<1/16$ both end at $p>x^{2}/4096$.
+The windows in Theorems~\ref{thm:vtailD} and~\ref{thm:vtailT} give $X>64$
+and $\beta U\ge aX>64+16\ln(q+1)$, with $q=1$ on the dimer. Both give
+$q\beta t<X^{-2}$. For the dimer, $16qx<16/X^3$ and the neighbour term in
+\eqref{eq:main} vanishes. For the graph window, $16qx<2^{-16}/(q^2X^3)$;
+the square root of the thermal term in \eqref{eq:rbound} is at most
+$e^{-8}/[4(q+1)^2]$. Using $(q-1)/(q+1)^2\le1/4$ then gives
+\[
+32(q-1)\sqrt r\le 2e^{-8}+\tfrac18 X^{-3/2}<\tfrac1{64}.
+\]
+In both windows \eqref{eq:rbound} gives
+$r<e^{-16}/16+16/X^3<1/1024$, and $5+20x<6$.
+
+If $p\ge1/16$, then $p>x^2/4096$ since $x<1$. If $p<1/16$, then
+\eqref{eq:Pbound} gives
+$\langle P\rangle>1/2-1/1024-1/(64\sqrt2)-1/8>1/3$.
+Inserting this in \eqref{eq:main} gives
+$6\sqrt p/x>2/9-1/64>6/64$, hence $p>x^2/4096$ in this case too.
 
 Three features of this proof are the point. It uses no positivity of fermionic
 worldline weights, so it applies to the spinful model with signs. It pays
@@ -1717,12 +1743,12 @@ three times the value when the cutoff clips the peak.
 functional}\label{sub:routeb}
 
 The proposal is to write the pair correlation as a Feynman-Kac worldline sum
-with the influence action $\Phi_{\beta}[q]\ge0$ of
+with the site actions $\Phi_{\beta}[q_z]\ge0$ of
 \eqref{eq:Phi} and to use Gaussian domination, that is
-$0\le e^{-\Phi_{\beta}[q]}\le1$, to move the action into a comparison measure.
+$0\le\exp[-\sum_z\Phi_\beta[q_z]]\le1$, to move the action into a comparison measure.
 Two things are lost, and both are fatal.
 
-\emph{All of $\Omega$.} Setting $e^{-\Phi_{\beta}}\equiv1$ reduces the worldline
+\emph{All of $\Omega$.} Dropping the site actions reduces the worldline
 weight to an instantaneous attractive Hubbard model, in which $U$ survives and
 $\Omega$ does not appear. On the dimer with $U=40$, $t=8$, the attractive Hubbard
 pair splitting is exactly $(\sqrt{U^{2}+16t^{2}}-U)/2\approx5.612$. The
@@ -1933,11 +1959,13 @@ follows from $e^{1/2}\ge1+1/2$.
 \end{proof}
 \begin{proposition}[short closed loops]
 \label{prop:loop}
-Take four hops on a bond with charges $(+1,+1,-1,-1)$ at $(0,\epsilon,3\epsilon,4\epsilon)$,
-$\epsilon=1/(4U)$, and $\beta>4\epsilon$. The occupations are
-$(0,2),(1,1),(2,0),(1,1),(0,2)$, a closed and legal electron history. Then
+On a bond $\{z,w\}$ take four hops at $0$, $\epsilon$, $3\epsilon$ and $4\epsilon$,
+with $\epsilon=1/(4U)$ and $\beta>4\epsilon$. Their charges are $(+1,+1,-1,-1)$.
+The occupations are $(0,2)$, $(1,1)$, $(2,0)$, $(1,1)$ and $(0,2)$, a closed
+and legal electron history. Then
 \begin{equation}
-\Phi_{\beta}[q]\le\tfrac52,\qquad \tfrac U2T_{\mathrm{odd}}=\tfrac12,
+\Phi_\beta[q_z]+\Phi_\beta[q_w]\le\tfrac52,\qquad
+\tfrac U2(T_{\mathrm{odd},z}+T_{\mathrm{odd},w})=\tfrac12,
 \qquad\text{so the total action is at most }3,
 \label{eq:loop}
 \end{equation}
@@ -1946,11 +1974,12 @@ independently of $U/\Omega$ as $\Omega/U\to0$ with $\beta\Omega=1$.
 \paragraph{Proof of Proposition~\ref{prop:loop}.}
 
 \begin{proof}
-At each of the two sites, drop the nonnegative covariance form after subtracting
-the static baseline: $\Phi[q]=\Phi[q-q_{0}]\le\tfrac U2\int(q-q_{0})^{2}$, where
-$q_{0}$ is the time average. With the durations $T=3\epsilon$ at each site this
-gives $\Phi\le U(4T-2\epsilon)=\tfrac52$, and the two odd-site atomic costs
-$2U\epsilon$ combine to $\tfrac12$.
+At each endpoint $i\in\{z,w\}$ subtract its constant initial charge $q_i(0^-)$,
+which leaves the action invariant. Dropping the nonnegative covariance form
+in \eqref{eq:Phi} gives $\Phi_\beta[q_i]\le\tfrac U2\int(q_i-q_i(0^-))^2$.
+The squared charge difference equals $4$ for $2\epsilon$ and $1$ for another
+$2\epsilon$ at each site. The two influence actions thus sum to at most
+$10U\epsilon=5/2$, and the total odd duration is $4\epsilon$.
 \end{proof}
 \paragraph{Proof of Theorem~\ref{thm:plateau}.}
 

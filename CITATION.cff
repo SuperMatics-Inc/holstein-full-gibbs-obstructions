@@ -21,11 +21,11 @@ abstract: >-
   from these checks. The hot-bond norm comparison is heuristic.
   The paper identifies obstructions to specified estimates in five routes for lifting
   a cold-projected pairing ceiling to the full Holstein Gibbs state, quantifies a
-  separate distortion-coordinate route, proves the bare-frame hot-sector population
-  bound with constant 1/4096 on the dimer and with volume-uniform constants on tori and
-  finite vertex-transitive regular graphs of positive degree in the local revision.
-  No full-Gibbs pairing ceiling or positive-temperature charge-order floor is
-  proved or disproved. The local readable PDF is not part of the tagged release.
+  separate distortion-coordinate route, and proves a quadratic lower bound on the
+  bare Lang-Firsov hot-site probability at particle-hole symmetry in the stated
+  temperature and hopping windows. The proposed fixed-frequency full-Gibbs pairing
+  ceiling and the positive-temperature charge-order floor remain open. The local
+  35-page readable PDF is not part of the tagged release.
 references:
 - type: article
   status: preprint

@@ -8,11 +8,11 @@ below is historical; the current [`MANIFEST.sha256`](MANIFEST.sha256) pins this 
 
 | File | Size (bytes) | SHA-256 |
 | :-- | --: | :-- |
-| `paper/main.tex` | 124307 | `d42ed3e70ac1784b0bf1677e4da4beef384e2c9d6b77bc4cf432ebd5c12691f4` |
+| `paper/main.tex` | 126728 | `fdeec6373677c01f937607c347726396864ded864312e1905ec7fe372e8dd828` |
 | `paper/refs.bib` | 7348 | `3dd938c8d0d367ba4c98da5fc78ab01f13d63c27071c966543bf604e04d84be4` |
-| `paper/main.pdf` | 385155 | `dcee595a101045b3dc4e829c1c69b0907284d1425f8c39ba9216199f4c6eef66` |
+| `paper/main.pdf` | 390532 | `c51b2ea8173d64ebe013dec5246ec367abd7648510eec487030cafa3c621ecac` |
 
-35 pages. MD5: `356ebc1045e89621a33c1b2884de4a20`. The declared creation date is
+35 pages. MD5: `4ffda71d9ee0e79930b053fea51ff212`. The declared creation date is
 `D:20261120000000-00'00'`. The title is the manuscript title; the author metadata is
 `Davis Rens, SuperMatics Inc., ORCID 0000-0001-5839-5197`.
 
@@ -28,11 +28,11 @@ tar -xf "$tmp/source.tar" -C "$tmp/source"
 cmp "$tmp/source/paper/main.pdf" "$tmp/out/main.pdf"
 ```
 
-The tracked PDF was built from the clean source commit `f709baeda673e2125ca78a9c112706412ad0d369`
-using Windows Tectonic 0.17.0. The build exited 0 with no overfull or underfull boxes,
-undefined references or citations, `badness 10000` or LaTeX warnings. Fontconfig emitted
-a missing-default-configuration diagnostic on stderr. Poppler and pypdf each recovered
-all 15 text markers and one non-peer-review sentence. The two tracked vector graphics
+With Windows Tectonic 0.17.0 and the fixed epoch, the build exited 0 with no
+overfull or underfull boxes, undefined references or citations, `badness 10000`
+or LaTeX warnings. Fontconfig emitted a missing-default-configuration diagnostic
+on stderr. Poppler and pypdf 6.21.4 each recovered all 15 text markers and one
+non-peer-review sentence. The two tracked vector graphics
 are build inputs; the figure generator is not needed to compile. See [the change record](CHANGES-READABLE.md)
 for figure provenance, exact statement corrections and skipped checks.
 
